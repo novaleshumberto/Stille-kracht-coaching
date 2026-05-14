@@ -1,0 +1,1114 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Handleiding — Stille Kracht Coaching Website</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --rose:      #D4907A;
+      --rose-pale: #f9f0ec;
+      --rose-deep: #c07a62;
+      --dark:      #3A2E2A;
+      --muted:     #6b7280;
+      --border:    #e5e7eb;
+      --bg:        #faf7f5;
+      --green:     #059669;
+      --blue:      #2563eb;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--bg);
+      color: var(--dark);
+      font-size: 15px;
+      line-height: 1.7;
+    }
+
+    /* HEADER */
+    .site-header {
+      background: var(--dark);
+      color: #fff;
+      padding: 48px 24px 40px;
+      text-align: center;
+    }
+
+    .site-header .lotus { font-size: 48px; margin-bottom: 16px; }
+
+    .site-header h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(26px, 4vw, 38px);
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+
+    .site-header p {
+      font-size: 15px;
+      color: rgba(255,255,255,.65);
+      max-width: 560px;
+      margin: 0 auto;
+    }
+
+    /* NAV */
+    .toc {
+      background: #fff;
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      padding: 0 24px;
+    }
+
+    .toc-inner {
+      max-width: 900px;
+      margin: 0 auto;
+      display: flex;
+      gap: 4px;
+      overflow-x: auto;
+      padding: 10px 0;
+    }
+
+    .toc a {
+      display: inline-block;
+      padding: 6px 14px;
+      border-radius: 100px;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--muted);
+      text-decoration: none;
+      white-space: nowrap;
+      transition: background 0.15s, color 0.15s;
+    }
+
+    .toc a:hover {
+      background: var(--rose-pale);
+      color: var(--rose);
+    }
+
+    /* MAIN */
+    .main {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 48px 24px 80px;
+    }
+
+    /* SECTION */
+    .section {
+      margin-bottom: 56px;
+      scroll-margin-top: 60px;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 24px;
+      padding-bottom: 16px;
+      border-bottom: 2px solid var(--rose);
+    }
+
+    .section-num {
+      width: 40px;
+      height: 40px;
+      background: var(--rose);
+      color: #fff;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .section-header h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(20px, 3vw, 26px);
+      font-weight: 600;
+      color: var(--dark);
+    }
+
+    /* CARDS */
+    .card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 24px;
+      margin-bottom: 16px;
+    }
+
+    .card-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--dark);
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* STEPS */
+    .steps {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+
+    .step {
+      display: flex;
+      gap: 16px;
+      padding: 16px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .step:last-child { border-bottom: none; }
+
+    .step-num {
+      width: 30px;
+      height: 30px;
+      background: var(--rose-pale);
+      color: var(--rose-deep);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      font-weight: 700;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .step-content strong {
+      display: block;
+      font-size: 14.5px;
+      font-weight: 600;
+      color: var(--dark);
+      margin-bottom: 4px;
+    }
+
+    .step-content p, .step-content span {
+      font-size: 14px;
+      color: var(--muted);
+      line-height: 1.65;
+    }
+
+    /* CODE / URL boxes */
+    .url-box {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--dark);
+      color: #fff;
+      font-family: 'Courier New', monospace;
+      font-size: 14px;
+      padding: 10px 16px;
+      border-radius: 6px;
+      margin: 8px 0;
+      user-select: all;
+    }
+
+    .url-box .dot {
+      width: 8px; height: 8px;
+      background: var(--rose);
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    /* HIGHLIGHT BOX */
+    .highlight {
+      background: var(--rose-pale);
+      border: 1px solid #e8bfb0;
+      border-left: 4px solid var(--rose);
+      border-radius: 6px;
+      padding: 16px 20px;
+      margin: 16px 0;
+      font-size: 14px;
+      color: var(--dark);
+    }
+
+    .highlight strong { font-weight: 700; }
+
+    .tip {
+      background: #f0fdf4;
+      border: 1px solid #bbf7d0;
+      border-left: 4px solid var(--green);
+      border-radius: 6px;
+      padding: 14px 18px;
+      margin: 12px 0;
+      font-size: 14px;
+      color: #065f46;
+    }
+
+    .warning {
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      border-left: 4px solid #f59e0b;
+      border-radius: 6px;
+      padding: 14px 18px;
+      margin: 12px 0;
+      font-size: 14px;
+      color: #92400e;
+    }
+
+    /* IMAGE MOCKUP */
+    .screen-mock {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+      margin: 16px 0;
+      box-shadow: 0 4px 16px rgba(0,0,0,.06);
+    }
+
+    .screen-mock-bar {
+      background: var(--dark);
+      padding: 8px 14px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .screen-mock-bar span {
+      width: 10px; height: 10px;
+      border-radius: 50%;
+      background: rgba(255,255,255,.2);
+    }
+
+    .screen-mock-url {
+      flex: 1;
+      background: rgba(255,255,255,.08);
+      border-radius: 4px;
+      padding: 3px 10px;
+      font-size: 12px;
+      color: rgba(255,255,255,.6);
+      font-family: monospace;
+      margin-left: 8px;
+    }
+
+    .screen-mock-body {
+      padding: 20px;
+    }
+
+    /* GRID */
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin: 16px 0;
+    }
+
+    @media (max-width: 600px) {
+      .two-col { grid-template-columns: 1fr; }
+      .toc-inner { gap: 2px; }
+    }
+
+    /* BUTTON MOCKUP */
+    .btn-mock {
+      display: inline-block;
+      background: var(--rose);
+      color: #fff;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 8px 16px;
+      border-radius: 5px;
+      margin: 2px 0;
+    }
+
+    .btn-mock.outline {
+      background: transparent;
+      border: 1.5px solid var(--rose);
+      color: var(--rose);
+    }
+
+    .btn-mock.dark {
+      background: var(--dark);
+    }
+
+    .btn-mock.danger {
+      background: #fee2e2;
+      color: #b91c1c;
+    }
+
+    /* FILE STRUCTURE */
+    .file-tree {
+      background: var(--dark);
+      color: #fff;
+      padding: 20px 24px;
+      border-radius: 8px;
+      font-family: 'Courier New', monospace;
+      font-size: 13.5px;
+      line-height: 2;
+    }
+
+    .file-tree .dir { color: var(--rose); font-weight: 600; }
+    .file-tree .file { color: rgba(255,255,255,.8); }
+    .file-tree .comment { color: rgba(255,255,255,.35); font-style: italic; }
+
+    /* CHECKLIST */
+    .checklist {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .checklist li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 14px;
+      color: var(--dark);
+    }
+
+    .checklist li::before {
+      content: '✅';
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    /* FOOTER */
+    .page-footer {
+      background: var(--dark);
+      color: rgba(255,255,255,.5);
+      text-align: center;
+      padding: 28px;
+      font-size: 13px;
+    }
+
+    .page-footer strong { color: var(--rose); }
+
+    /* TABLE */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+    }
+
+    th {
+      background: var(--rose-pale);
+      color: var(--dark);
+      font-weight: 600;
+      text-align: left;
+      padding: 10px 14px;
+      border: 1px solid var(--border);
+    }
+
+    td {
+      padding: 10px 14px;
+      border: 1px solid var(--border);
+      color: var(--muted);
+      background: #fff;
+      vertical-align: top;
+    }
+
+    td strong { color: var(--dark); font-weight: 600; }
+  </style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="site-header">
+  <div class="lotus">🪷</div>
+  <h1>Handleiding — Stille Kracht Coaching</h1>
+  <p>Stap-voor-stap uitleg voor het beheren van jouw website, blogs en afbeeldingen. Geen technische kennis vereist.</p>
+</header>
+
+<!-- TOC -->
+<nav class="toc">
+  <div class="toc-inner">
+    <a href="#s0">📦 Inhoud</a>
+    <a href="#s1">🚀 Starten</a>
+    <a href="#s2">🌐 Website</a>
+    <a href="#s3">⚙️ Admin paneel</a>
+    <a href="#s4">📝 Blogs</a>
+    <a href="#s5">🖼️ Afbeeldingen</a>
+    <a href="#s6">📞 Instellingen</a>
+    <a href="#s7">❓ Problemen</a>
+  </div>
+</nav>
+
+<!-- MAIN -->
+<div class="main">
+
+  <!-- ─── INHOUD LEVERINGSMAP ─── -->
+  <div class="section" id="s0">
+    <div class="section-header">
+      <div class="section-num">📦</div>
+      <h2>Wat zit er in deze map?</h2>
+    </div>
+
+    <p style="margin-bottom:20px;">De map <strong>Levering - Stille Kracht Coaching</strong> bevat alles wat je nodig hebt. Hier een overzicht van de bestanden en wat ze doen:</p>
+
+    <div class="file-tree">
+      <div><span class="dir">Levering - Stille Kracht Coaching/</span></div>
+      <div>&nbsp;&nbsp;📄 <span class="file">START.command</span> &nbsp;&nbsp;<span class="comment">← dubbelklik om te starten</span></div>
+      <div>&nbsp;&nbsp;📄 <span class="file">HANDLEIDING.html</span> &nbsp;<span class="comment">← dit document</span></div>
+      <div>&nbsp;&nbsp;📄 <span class="file">index.html</span> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="comment">← de website zelf</span></div>
+      <div>&nbsp;&nbsp;📄 <span class="file">admin.html</span> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="comment">← het admin paneel</span></div>
+      <div>&nbsp;&nbsp;📄 <span class="file">serve.mjs</span> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="comment">← de server (niet aanpassen)</span></div>
+      <div>&nbsp;&nbsp;📄 <span class="file">package.json</span> &nbsp;&nbsp;&nbsp;&nbsp;<span class="comment">← configuratie (niet aanpassen)</span></div>
+      <div>&nbsp;&nbsp;<span class="dir">data/</span></div>
+      <div>&nbsp;&nbsp;&nbsp;&nbsp;📄 <span class="file">blogs.json</span> &nbsp;&nbsp;&nbsp;&nbsp;<span class="comment">← jouw blog posts</span></div>
+      <div>&nbsp;&nbsp;&nbsp;&nbsp;📄 <span class="file">settings.json</span> &nbsp;<span class="comment">← website instellingen</span></div>
+      <div>&nbsp;&nbsp;<span class="dir">uploads/</span> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="comment">← hier komen geüploade foto's</span></div>
+      <div>&nbsp;&nbsp;<span class="dir">brand_assets/</span></div>
+      <div>&nbsp;&nbsp;&nbsp;&nbsp;📄 <span class="file">logo.svg</span> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="comment">← het logo</span></div>
+    </div>
+
+    <div class="highlight" style="margin-top:16px;">
+      <strong>Belangrijk:</strong> Verplaats de map nooit gedeeltelijk. Houd alles samen in één map, anders werkt de website niet.
+    </div>
+  </div>
+
+  <!-- ─── EENMALIGE INSTALLATIE ─── -->
+  <div class="section" id="s1">
+    <div class="section-header">
+      <div class="section-num">🚀</div>
+      <h2>Stap 1 — Eenmalige installatie & dagelijks starten</h2>
+    </div>
+
+    <div class="card">
+      <div class="card-title">🔧 Eenmalig: Node.js installeren</div>
+      <p style="margin-bottom:12px;font-size:14px;color:var(--muted);">Dit doe je maar één keer. Node.js is een gratis programma dat nodig is om de website lokaal te draaien.</p>
+      <div class="steps">
+        <div class="step">
+          <div class="step-num">1</div>
+          <div class="step-content">
+            <strong>Ga naar de Node.js website</strong>
+            <span>Open je browser en ga naar: <span class="url-box" style="font-size:12px;padding:6px 12px;"><span class="dot"></span>https://nodejs.org</span></span>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">2</div>
+          <div class="step-content">
+            <strong>Download de LTS versie</strong>
+            <span>Klik op de grote groene knop met "LTS" (Long Term Support). Dit is de stabiele versie.</span>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">3</div>
+          <div class="step-content">
+            <strong>Installeer Node.js</strong>
+            <span>Open het gedownloade bestand en volg de installatiestappen. Klik overal op "Doorgaan" / "Installeer".</span>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">4</div>
+          <div class="step-content">
+            <strong>Klaar!</strong>
+            <span>Je hoeft dit nooit meer te doen. Node.js blijft geïnstalleerd op je Mac.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">▶️ Dagelijks: Website starten</div>
+      <div class="steps">
+        <div class="step">
+          <div class="step-num">1</div>
+          <div class="step-content">
+            <strong>Open de leveringsmap</strong>
+            <span>Ga naar de map <em>Levering - Stille Kracht Coaching</em> in Finder.</span>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">2</div>
+          <div class="step-content">
+            <strong>Dubbelklik op START.command</strong>
+            <span>Er opent een zwart Terminal-venster. Na een paar seconden opent de website automatisch in je browser.</span>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">3</div>
+          <div class="step-content">
+            <strong>Laat het Terminal-venster open</strong>
+            <span>⚠️ Sluit het zwarte venster NIET — dan stopt de website ook. Minimaliseer het gewoon.</span>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">4</div>
+          <div class="step-content">
+            <strong>Klaar om te werken</strong>
+            <span>De website is nu beschikbaar op: <span class="url-box" style="font-size:12px;padding:6px 12px;"><span class="dot"></span>http://localhost:3000</span></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="warning" style="margin-top:12px;">
+        ⚠️ <strong>Eerste keer op START.command?</strong> macOS vraagt mogelijk om bevestiging. Klik op "Sta toe" of ga via <em>Systeeminstellingen → Privacy & Beveiliging</em> en klik op "Sta toch toe".
+      </div>
+    </div>
+  </div>
+
+  <!-- ─── WEBSITE BEKIJKEN ─── -->
+  <div class="section" id="s2">
+    <div class="section-header">
+      <div class="section-num">🌐</div>
+      <h2>Stap 2 — De website bekijken</h2>
+    </div>
+
+    <p style="margin-bottom:20px;">Als de server draait, heb je twee adressen:</p>
+
+    <div class="two-col">
+      <div class="card" style="border-top:3px solid var(--rose);">
+        <div class="card-title">🌐 Jouw website</div>
+        <div class="url-box" style="width:100%;"><span class="dot"></span>http://localhost:3000</div>
+        <p style="font-size:13px;color:var(--muted);margin-top:10px;">Dit is de website die bezoekers zien. Hier kun je alle pagina's bekijken: Home, Coaching, Over Ons, Blogs en Contact.</p>
+      </div>
+      <div class="card" style="border-top:3px solid var(--dark);">
+        <div class="card-title">⚙️ Admin paneel</div>
+        <div class="url-box" style="width:100%;"><span class="dot"></span>http://localhost:3000/admin.html</div>
+        <p style="font-size:13px;color:var(--muted);margin-top:10px;">Hier beheer jij de website. Blogs schrijven, afbeeldingen uploaden, instellingen aanpassen.</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">📋 Overzicht van de 5 pagina's</div>
+      <table>
+        <thead>
+          <tr>
+            <th>Pagina</th>
+            <th>Wat staat er op?</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>🏠 Home</strong></td>
+            <td>Hero tekst, 3 USP's (unieke punten), quote en call-to-action knop</td>
+          </tr>
+          <tr>
+            <td><strong>💆 Coaching & Prijzen</strong></td>
+            <td>Beschrijving en prijs van 1-op-1 coaching (€75), Reading (€75) en Ademwerk (€100)</td>
+          </tr>
+          <tr>
+            <td><strong>👤 Over Ons</strong></td>
+            <td>Het verhaal van Nathalie, achtergrond en missie</td>
+          </tr>
+          <tr>
+            <td><strong>📝 Blogs</strong></td>
+            <td>Automatisch gevuld met de blogs die jij schrijft via het admin paneel</td>
+          </tr>
+          <tr>
+            <td><strong>📞 Contact</strong></td>
+            <td>E-mail, WhatsApp, Instagram en een boekingsknop</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- ─── ADMIN PANEEL ─── -->
+  <div class="section" id="s3">
+    <div class="section-header">
+      <div class="section-num">⚙️</div>
+      <h2>Stap 3 — Het admin paneel openen</h2>
+    </div>
+
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">1</div>
+        <div class="step-content">
+          <strong>Zorg dat de server draait</strong>
+          <span>START.command moet open staan (zie Stap 1).</span>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <div class="step-content">
+          <strong>Open je browser</strong>
+          <span>Safari, Chrome of Firefox — maakt niet uit.</span>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <div class="step-content">
+          <strong>Ga naar het admin paneel</strong>
+          <span>Typ in de adresbalk: <span class="url-box" style="font-size:12px;padding:5px 10px;"><span class="dot"></span>http://localhost:3000/admin.html</span></span>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:20px;">
+      <div class="card-title">🗂️ Wat zie je in het admin paneel?</div>
+      <p style="margin-bottom:16px;font-size:14px;color:var(--muted);">Aan de linkerkant zie je een donkere zijbalk met deze knoppen:</p>
+      <table>
+        <thead>
+          <tr><th>Knop in zijbalk</th><th>Wat doet het?</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>🏠 Dashboard</strong></td><td>Overzicht: hoeveel blogs gepubliceerd, hoeveel concepten, hoeveel foto's</td></tr>
+          <tr><td><strong>📝 Blogs</strong></td><td>Lijst van alle blogs die je hebt geschreven — bewerken of verwijderen</td></tr>
+          <tr><td><strong>✏️ Nieuw Blog</strong></td><td>Een nieuw blog schrijven en publiceren</td></tr>
+          <tr><td><strong>🖼️ Afbeeldingen</strong></td><td>Logo, hero foto en Over Ons foto uploaden</td></tr>
+          <tr><td><strong>⚙️ Instellingen</strong></td><td>Contactgegevens en homepage teksten aanpassen</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- ─── BLOGS ─── -->
+  <div class="section" id="s4">
+    <div class="section-header">
+      <div class="section-num">📝</div>
+      <h2>Stap 4 — Blogs schrijven & beheren</h2>
+    </div>
+
+    <!-- Nieuw blog -->
+    <div class="card">
+      <div class="card-title">✏️ Een nieuw blog schrijven</div>
+      <div class="steps">
+        <div class="step">
+          <div class="step-num">1</div>
+          <div class="step-content">
+            <strong>Klik op "Nieuw Blog" in de zijbalk</strong>
+            <span>Het blog-formulier opent aan de rechterkant.</span>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">2</div>
+          <div class="step-content">
+            <strong>Vul de titel in</strong>
+            <span>Bijv. <em>"Hoe ik mijn innerlijke rust terugvond na een toxische relatie"</em></span>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">3</div>
+          <div class="step-content">
+            <strong>Kies een categorie</strong>
+            <span>Kies uit: Zelfliefde, Ademwerk, Herstel, Spiritualiteit, Hoogsensitiviteit, Coaching of Inspiratie.</span>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">4</div>
+          <div class="step-content">
+            <strong>Kies een datum</strong>
+            <span>Vandaag is al ingevuld. Pas aan als je wilt.</span>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">5</div>
+          <div class="step-content">
+            <strong>Kies een emoji (optioneel)</strong>
+            <span>Dit icoontje staat op de blogkaart. Bijv. 🌸 🌿 💫 🤍 🔮 🌬️</span>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">6</div>
+          <div class="step-content">
+            <strong>Kies de status: Gepubliceerd of Concept</strong>
+            <span><strong>Gepubliceerd</strong> = direct zichtbaar op de website. <strong>Concept</strong> = opgeslagen maar nog niet zichtbaar.</span>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">7</div>
+          <div class="step-content">
+            <strong>Schrijf een korte samenvatting</strong>
+            <span>Dit is de introductietekst die op de blogkaart verschijnt — 1 à 2 zinnen. Maak het uitnodigend!</span>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">8</div>
+          <div class="step-content">
+            <strong>Schrijf de volledige blogtekst</strong>
+            <span>Dit is de inhoud van het blog zelf. Laat een lege regel tussen alinea's. Je kunt de toolbar gebruiken voor opmaak.</span>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">9</div>
+          <div class="step-content">
+            <strong>Klik op <span class="btn-mock" style="font-size:12px;padding:5px 12px;">💾 Blog opslaan</span></strong>
+            <span>Het blog wordt direct opgeslagen en — als je "Gepubliceerd" hebt gekozen — zichtbaar op de website.</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="tip">
+        💡 <strong>Tip: tekst opmaken</strong><br/>
+        Gebruik de knoppen boven het tekstvak: <strong>Vet</strong> voor dikgedrukt, <em>Cursief</em> voor schuin, Kop voor een tussenkop. Of gebruik lege regels voor nieuwe alinea's.
+      </div>
+    </div>
+
+    <!-- Blog bewerken -->
+    <div class="card">
+      <div class="card-title">✏️ Een bestaand blog bewerken</div>
+      <div class="steps">
+        <div class="step">
+          <div class="step-num">1</div>
+          <div class="step-content">
+            <strong>Klik op "Blogs" in de zijbalk</strong>
+            <span>Je ziet een lijst van al je gepubliceerde blogs en concepten.</span>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">2</div>
+          <div class="step-content">
+            <strong>Klik op <span class="btn-mock outline" style="font-size:12px;padding:4px 10px;">✏️ Bewerken</span> naast het blog</strong>
+            <span>Het formulier opent met alle ingevulde gegevens.</span>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">3</div>
+          <div class="step-content">
+            <strong>Maak je wijzigingen</strong>
+            <span>Pas de tekst, categorie, datum of status aan.</span>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">4</div>
+          <div class="step-content">
+            <strong>Klik op <span class="btn-mock" style="font-size:12px;padding:5px 12px;">💾 Blog opslaan</span></strong>
+            <span>De wijzigingen worden direct opgeslagen.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Blog verwijderen -->
+    <div class="card">
+      <div class="card-title">🗑️ Een blog verwijderen</div>
+      <div class="steps">
+        <div class="step">
+          <div class="step-num">1</div>
+          <div class="step-content">
+            <strong>Ga naar "Blogs" in de zijbalk</strong>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">2</div>
+          <div class="step-content">
+            <strong>Klik op <span class="btn-mock danger" style="font-size:12px;padding:4px 10px;">🗑️</span> naast het blog</strong>
+            <span>Er verschijnt een bevestigingsvraag: "Weet je zeker dat je ... wilt verwijderen?"</span>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">3</div>
+          <div class="step-content">
+            <strong>Klik op OK</strong>
+            <span>Het blog wordt permanent verwijderd.</span>
+          </div>
+        </div>
+      </div>
+      <div class="warning">⚠️ <strong>Let op:</strong> verwijderen kan niet ongedaan worden gemaakt. Zet een blog eerst op "Concept" als je hem even wilt verbergen zonder te verwijderen.</div>
+    </div>
+
+    <!-- Concept vs gepubliceerd -->
+    <div class="card">
+      <div class="card-title">📄 Verschil: Concept vs. Gepubliceerd</div>
+      <div class="two-col">
+        <div style="background:var(--rose-pale);padding:16px;border-radius:8px;">
+          <div style="font-weight:700;color:var(--dark);margin-bottom:8px;">✅ Gepubliceerd</div>
+          <ul style="list-style:none;font-size:13.5px;color:var(--muted);display:flex;flex-direction:column;gap:6px;">
+            <li>✓ Zichtbaar op de website</li>
+            <li>✓ Bezoekers kunnen het lezen</li>
+            <li>✓ Verschijnt in het blogoverzicht</li>
+          </ul>
+        </div>
+        <div style="background:#f9fafb;padding:16px;border-radius:8px;border:1px solid var(--border);">
+          <div style="font-weight:700;color:var(--dark);margin-bottom:8px;">📄 Concept</div>
+          <ul style="list-style:none;font-size:13.5px;color:var(--muted);display:flex;flex-direction:column;gap:6px;">
+            <li>✓ Opgeslagen maar verborgen</li>
+            <li>✓ Alleen jij kunt het zien in admin</li>
+            <li>✓ Handig als je nog niet klaar bent</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ─── AFBEELDINGEN ─── -->
+  <div class="section" id="s5">
+    <div class="section-header">
+      <div class="section-num">🖼️</div>
+      <h2>Stap 5 — Afbeeldingen uploaden</h2>
+    </div>
+
+    <p style="margin-bottom:20px;">Via het admin paneel kun je drie soorten afbeeldingen uploaden die automatisch op de website verschijnen.</p>
+
+    <div class="card">
+      <div class="card-title">🪷 Logo uploaden</div>
+      <div class="steps">
+        <div class="step">
+          <div class="step-num">1</div>
+          <div class="step-content">
+            <strong>Klik op "Afbeeldingen" in de zijbalk</strong>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">2</div>
+          <div class="step-content">
+            <strong>Klik op het vlak "Logo"</strong>
+            <span>Er opent een bestandskiezer van je Mac.</span>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">3</div>
+          <div class="step-content">
+            <strong>Selecteer jouw logobestand</strong>
+            <span>Gebruik een PNG of SVG met transparante achtergrond voor het beste resultaat.</span>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">4</div>
+          <div class="step-content">
+            <strong>Het logo verschijnt direct als voorbeeld</strong>
+            <span>En wordt automatisch opgeslagen op de website.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">🌟 Hero foto (grote foto op de startpagina)</div>
+      <div class="steps">
+        <div class="step">
+          <div class="step-num">1</div>
+          <div class="step-content">
+            <strong>Klik op "Afbeeldingen" en dan op het vlak "Hero afbeelding"</strong>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">2</div>
+          <div class="step-content">
+            <strong>Selecteer een portretfoto van jezelf</strong>
+            <span>Aanbevolen formaat: minimaal 480×600 pixels. JPG of PNG.</span>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">3</div>
+          <div class="step-content">
+            <strong>De foto verschijnt direct op de startpagina</strong>
+            <span>Ververs de website-tab om het resultaat te zien.</span>
+          </div>
+        </div>
+      </div>
+      <div class="tip">💡 <strong>Tip:</strong> Gebruik een professionele foto met een lichte of neutrale achtergrond. Dit ziet er het mooist uit naast de tekstkant.</div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">👤 Over Ons foto</div>
+      <div class="steps">
+        <div class="step">
+          <div class="step-num">1</div>
+          <div class="step-content">
+            <strong>Klik op het vlak "Over ons foto"</strong>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">2</div>
+          <div class="step-content">
+            <strong>Selecteer een portretfoto</strong>
+            <span>Dit is de foto die op de "Over Ons" pagina verschijnt naast jouw verhaal.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="highlight">
+      <strong>Maximale bestandsgrootte:</strong> 5MB per afbeelding. Comprimeer grote foto's via <strong>tinypng.com</strong> als ze te groot zijn.
+    </div>
+  </div>
+
+  <!-- ─── INSTELLINGEN ─── -->
+  <div class="section" id="s6">
+    <div class="section-header">
+      <div class="section-num">📞</div>
+      <h2>Stap 6 — Contactgegevens & teksten aanpassen</h2>
+    </div>
+
+    <div class="card">
+      <div class="card-title">📞 Contactgegevens wijzigen</div>
+      <p style="font-size:14px;color:var(--muted);margin-bottom:16px;">Als je e-mailadres, telefoonnummer of Instagram-naam verandert, pas je dit hier aan. Het wordt dan overal op de website bijgewerkt.</p>
+      <div class="steps">
+        <div class="step">
+          <div class="step-num">1</div>
+          <div class="step-content">
+            <strong>Klik op "Instellingen" in de zijbalk</strong>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">2</div>
+          <div class="step-content">
+            <strong>Pas de velden aan</strong>
+            <span>E-mailadres, telefoon/WhatsApp en Instagram gebruikersnaam.</span>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">3</div>
+          <div class="step-content">
+            <strong>Klik op <span class="btn-mock" style="font-size:12px;padding:5px 12px;">💾 Instellingen opslaan</span></strong>
+            <span>Alle contactgegevens op de website worden automatisch bijgewerkt.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">🏠 Homepage teksten wijzigen</div>
+      <div class="steps">
+        <div class="step">
+          <div class="step-num">1</div>
+          <div class="step-content">
+            <strong>Ga naar "Instellingen"</strong>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">2</div>
+          <div class="step-content">
+            <strong>Pas de Hero headline aan</strong>
+            <span>Dit is de grote tekst bovenaan de startpagina. Maak het emotioneel en uitnodigend.</span>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">3</div>
+          <div class="step-content">
+            <strong>Pas de subheadline aan</strong>
+            <span>De tekst onder de headline die jouw aanbod beschrijft.</span>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">4</div>
+          <div class="step-content">
+            <strong>Pas de 3 USP's aan</strong>
+            <span>De drie unieke punten die jou onderscheiden. Elke USP heeft een emoji, titel en korte tekst.</span>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">5</div>
+          <div class="step-content">
+            <strong>Klik op <span class="btn-mock" style="font-size:12px;padding:5px 12px;">💾 Instellingen opslaan</span></strong>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ─── PROBLEMEN ─── -->
+  <div class="section" id="s7">
+    <div class="section-header">
+      <div class="section-num">❓</div>
+      <h2>Veelgestelde vragen & problemen oplossen</h2>
+    </div>
+
+    <div class="card">
+      <div class="card-title">❓ De website opent niet na dubbelklikken op START.command</div>
+      <div class="steps">
+        <div class="step">
+          <div class="step-num">1</div>
+          <div class="step-content">
+            <strong>Controleer of Node.js geïnstalleerd is</strong>
+            <span>Zie Stap 1. Als Node.js niet geïnstalleerd is, kan de server niet starten.</span>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">2</div>
+          <div class="step-content">
+            <strong>macOS blokkeert het bestand?</strong>
+            <span>Ga naar <em>Systeeminstellingen → Privacy &amp; Beveiliging</em> en klik op "Sta toch toe" naast START.command.</span>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">3</div>
+          <div class="step-content">
+            <strong>Open handmatig via Terminal</strong>
+            <span>Open Terminal (via Spotlight zoeken), typ: <code style="background:#f3f4f6;padding:2px 6px;border-radius:3px;font-family:monospace;">node serve.mjs</code> en druk Enter.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">❓ Mijn blog verschijnt niet op de website</div>
+      <div class="steps">
+        <div class="step">
+          <div class="step-num">1</div>
+          <div class="step-content">
+            <strong>Controleer de status</strong>
+            <span>Ga in het admin paneel naar "Blogs" en controleer of de status "✅ Gepubliceerd" is (niet "📄 Concept").</span>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">2</div>
+          <div class="step-content">
+            <strong>Ververs de pagina</strong>
+            <span>Druk op Cmd+R in de browser om de website-pagina te verversen.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">❓ Mijn foto verschijnt niet na uploaden</div>
+      <div class="steps">
+        <div class="step">
+          <div class="step-num">1</div>
+          <div class="step-content">
+            <strong>Controleer de bestandsgrootte</strong>
+            <span>Foto's groter dan 5MB worden niet geaccepteerd. Comprimeer via tinypng.com</span>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">2</div>
+          <div class="step-content">
+            <strong>Ververs de website</strong>
+            <span>Druk Cmd+R op de website-pagina (niet de admin-pagina).</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">❓ Ik wil de website online zetten zodat anderen hem kunnen zien</div>
+      <p style="font-size:14px;color:var(--muted);">De website staat nu alleen op jouw eigen computer. Om hem publiek online te zetten heb je een <strong>hostingpakket</strong> nodig. Opties:</p>
+      <ul style="list-style:none;margin-top:12px;display:flex;flex-direction:column;gap:8px;">
+        <li style="font-size:14px;color:var(--muted);">🌐 <strong style="color:var(--dark);">Netlify (gratis)</strong> — netlify.com — sleep de map erin en de site is live</li>
+        <li style="font-size:14px;color:var(--muted);">🌐 <strong style="color:var(--dark);">Vercel (gratis)</strong> — vercel.com</li>
+        <li style="font-size:14px;color:var(--muted);">🌐 <strong style="color:var(--dark);">TransIP, Antagonist of Mijndomein</strong> — betaalde hosting met eigen domeinnaam</li>
+      </ul>
+      <div class="tip" style="margin-top:12px;">💡 Voor een eigen domeinnaam (zoals www.stillekrachtcoaching.nl) heb je een domeinnaam + hosting nodig. Vraag dit aan bij TransIP of Mijndomein voor ca. €10-20 per jaar.</div>
+    </div>
+
+    <!-- Snel overzicht -->
+    <div class="card" style="border-top:3px solid var(--rose);">
+      <div class="card-title">⚡ Snelreferentie — de belangrijkste adressen</div>
+      <table>
+        <thead>
+          <tr><th>Wat</th><th>Adres</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>Website bekijken</strong></td><td><span class="url-box" style="font-size:12px;padding:5px 10px;"><span class="dot"></span>http://localhost:3000</span></td></tr>
+          <tr><td><strong>Admin paneel</strong></td><td><span class="url-box" style="font-size:12px;padding:5px 10px;"><span class="dot"></span>http://localhost:3000/admin.html</span></td></tr>
+          <tr><td><strong>Blogs pagina</strong></td><td><span class="url-box" style="font-size:12px;padding:5px 10px;"><span class="dot"></span>http://localhost:3000 → klik Blogs</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Checklist -->
+  <div class="card" style="background:var(--dark);border-color:var(--dark);margin-bottom:0;">
+    <div class="card-title" style="color:#fff;">✅ Checklist om te beginnen</div>
+    <ul class="checklist" style="margin-top:4px;">
+      <li style="color:rgba(255,255,255,.8);">Node.js geïnstalleerd via nodejs.org</li>
+      <li style="color:rgba(255,255,255,.8);">Dubbelgeklikt op START.command</li>
+      <li style="color:rgba(255,255,255,.8);">Website geopend op http://localhost:3000</li>
+      <li style="color:rgba(255,255,255,.8);">Admin paneel geopend op http://localhost:3000/admin.html</li>
+      <li style="color:rgba(255,255,255,.8);">Hero foto geüpload via Afbeeldingen</li>
+      <li style="color:rgba(255,255,255,.8);">Over Ons foto geüpload via Afbeeldingen</li>
+      <li style="color:rgba(255,255,255,.8);">Contactgegevens gecontroleerd via Instellingen</li>
+      <li style="color:rgba(255,255,255,.8);">Eerste blog geschreven en gepubliceerd</li>
+    </ul>
+  </div>
+
+</div><!-- /main -->
+
+<footer class="page-footer">
+  <p>Gemaakt voor <strong>Stille Kracht Coaching</strong> — Nathalie Zwerts</p>
+  <p style="margin-top:4px;">Vragen? Neem contact op via <strong>Stillekrachtcoaching@outlook.com</strong></p>
+</footer>
+
+</body>
+</html>

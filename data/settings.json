@@ -1,0 +1,55 @@
+{
+  "site": {
+    "name": "Stille Kracht Coaching",
+    "tagline": "COACHING",
+    "slogan": "Beste Soul Coach Opleidingen van Nederland"
+  },
+  "contact": {
+    "email": "Stillekrachtcoaching@outlook.com",
+    "phone": "06 300 306 00",
+    "whatsapp": "31630030600",
+    "instagram": "stille_kracht_coaching"
+  },
+  "images": {
+    "logo": "",
+    "hero": "",
+    "about": ""
+  },
+  "hero": {
+    "badge": "Spirituele 1-op-1 Coaching",
+    "headline_line1": "Vind rust, kracht",
+    "headline_line2": "en liefde —",
+    "headline_em": "van diep binnenuit",
+    "subheadline": "Spirituele 1-op-1 coaching die jou begeleidt naar innerlijke rust, gezonde grenzen en echte zelfliefde. Voor hoogsensitieve zielen die klaar zijn voor transformatie.",
+    "cta_primary": "Boek gratis kennismaking",
+    "cta_secondary": "Bekijk coaching"
+  },
+  "usps": [
+    {
+      "icon": "🤍",
+      "title": "Healing vanuit ervaring",
+      "text": "Veilige begeleiding bij herstel van pijnlijke relaties en narcistisch misbruik — door iemand die het zelf heeft doorleefd."
+    },
+    {
+      "icon": "🌬️",
+      "title": "Meer dan coaching",
+      "text": "Ademwerk, readings en coaching in één. Een holistische aanpak die jouw lichaam, geest en ziel samenbrengt in harmonie."
+    },
+    {
+      "icon": "✨",
+      "title": "Jij staat centraal",
+      "text": "Persoonlijke aandacht voor hoogsensitieve zielen die klaar zijn voor echte transformatie — op jouw tempo, in jouw ruimte."
+    }
+  ],
+  "about": {
+    "title": "Het verhaal achter Stille Kracht Coaching",
+    "paragraphs": [
+      "Ik ben <strong>Nathalie Zwerts</strong>, oprichter van Stille Kracht Coaching. Mijn pad naar coaching begon niet vanuit een boek, maar vanuit het leven zelf — door eigen pijn, groei en de diepste lagen van mijn ziel.",
+      "Als hoogsensitief persoon heb ik van jongs af aan de wereld intens beleefd. Die gevoeligheid voelde lang als een last — totdat ik ontdekte dat het mijn grootste kracht is. <strong>Stilte werd mijn leermeester</strong>, en het universum mijn kompas.",
+      "Ik heb zelf meegemaakt wat het betekent om vast te zitten in pijnlijke relaties, grenzen niet te kennen en de liefde voor jezelf te zijn kwijtgeraakt. Dat maakt mij geen therapeut op papier, maar een <strong>ervaringsdeskundige van het hart</strong>.",
+      "Als gecertificeerd ademcoach, transformatie- en healingcoach begeleid ik vrouwen en mannen die klaar zijn voor de volgende stap. Ik combineer spirituele inzichten met praktische tools — vanuit authenticiteit, zachtheid en de overtuiging dat ieder mens de kracht in zich draagt om te helen.",
+      "<em>\"Jij bent al heel. Soms heb je alleen iemand nodig die dat met je ziet.\"</em>"
+    ],
+    "tags": ["Hoogsensitief", "Ademcoach", "Spiritueel", "Transformatie", "Healing", "Zelfliefde", "Ervaringsdeskundige", "Grenzen"]
+  }
+}

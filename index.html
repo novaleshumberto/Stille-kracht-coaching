@@ -1,0 +1,1590 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Stille Kracht Coaching | Spirituele 1-op-1 Coaching</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --rose:       #D4907A;
+      --rose-light: #e8bfb0;
+      --rose-pale:  #f9f0ec;
+      --rose-deep:  #c07a62;
+      --dark:       #3A2E2A;
+      --dark-soft:  #5a4a44;
+      --muted:      #8a7570;
+      --bg:         #ffffff;
+      --bg-soft:    #faf7f5;
+      --border:     #f0e8e4;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      font-size: 16px;
+      color: var(--dark);
+      background: var(--bg);
+      line-height: 1.7;
+    }
+
+    h1, h2, h3, h4 {
+      font-family: 'Playfair Display', Georgia, serif;
+      line-height: 1.2;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    img { display: block; max-width: 100%; }
+
+    /* ═══════════════════════════════
+       HEADER / NAV
+    ═══════════════════════════════ */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 999;
+      background: #fff;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .header-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 68px;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .logo-icon {
+      width: 36px;
+      height: 44px;
+      flex-shrink: 0;
+    }
+
+    .logo-text {
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+    }
+
+    .logo-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 18px;
+      font-weight: 500;
+      color: var(--dark);
+      white-space: nowrap;
+    }
+
+    .logo-sub {
+      font-size: 9.5px;
+      font-weight: 400;
+      color: var(--rose);
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+    }
+
+    .main-nav {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .main-nav a {
+      padding: 8px 14px;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--dark-soft);
+      border-radius: 4px;
+      transition: color 0.18s, background 0.18s;
+      white-space: nowrap;
+    }
+
+    .main-nav a:hover,
+    .main-nav a.active {
+      color: var(--rose);
+      background: var(--rose-pale);
+    }
+
+    .nav-cta {
+      margin-left: 12px;
+      background: var(--rose) !important;
+      color: #fff !important;
+      padding: 9px 20px !important;
+      border-radius: 4px;
+      font-weight: 600 !important;
+      transition: background 0.18s !important;
+    }
+
+    .nav-cta:hover {
+      background: var(--rose-deep) !important;
+    }
+
+    /* Mobile menu toggle */
+    .menu-toggle {
+      display: none;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 6px;
+      color: var(--dark);
+    }
+
+    /* ═══════════════════════════════
+       PAGE SECTIONS (show/hide)
+    ═══════════════════════════════ */
+    .page { display: none; }
+    .page.active { display: block; }
+
+    /* ═══════════════════════════════
+       SHARED COMPONENTS
+    ═══════════════════════════════ */
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 28px;
+    }
+
+    .section {
+      padding: 80px 0;
+    }
+
+    .section-sm {
+      padding: 56px 0;
+    }
+
+    .section-bg {
+      background: var(--bg-soft);
+    }
+
+    .section-dark {
+      background: var(--dark);
+      color: #fff;
+    }
+
+    .section-rose {
+      background: var(--rose-pale);
+    }
+
+    .section-label {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--rose);
+      margin-bottom: 12px;
+      display: block;
+    }
+
+    .section-title {
+      font-size: clamp(26px, 4vw, 40px);
+      font-weight: 600;
+      color: var(--dark);
+      margin-bottom: 16px;
+    }
+
+    .section-title.light { color: #fff; }
+
+    .section-sub {
+      font-size: 16px;
+      color: var(--muted);
+      max-width: 560px;
+      line-height: 1.75;
+    }
+
+    .section-sub.light { color: rgba(255,255,255,.65); }
+
+    .divider {
+      width: 48px;
+      height: 2px;
+      background: var(--rose);
+      margin: 20px 0;
+    }
+
+    .divider.center { margin: 20px auto; }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 14px;
+      font-weight: 600;
+      padding: 14px 28px;
+      border-radius: 4px;
+      cursor: pointer;
+      transition: all 0.18s;
+      border: 2px solid transparent;
+      white-space: nowrap;
+    }
+
+    .btn-primary {
+      background: var(--rose);
+      color: #fff;
+      border-color: var(--rose);
+    }
+
+    .btn-primary:hover {
+      background: var(--rose-deep);
+      border-color: var(--rose-deep);
+      transform: translateY(-1px);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--rose);
+      border-color: var(--rose);
+    }
+
+    .btn-outline:hover {
+      background: var(--rose);
+      color: #fff;
+    }
+
+    .btn-outline-white {
+      background: transparent;
+      color: #fff;
+      border-color: rgba(255,255,255,.5);
+    }
+
+    .btn-outline-white:hover {
+      background: #fff;
+      color: var(--dark);
+      border-color: #fff;
+    }
+
+    /* ═══════════════════════════════
+       HOMEPAGE
+    ═══════════════════════════════ */
+
+    /* Hero */
+    .hero {
+      min-height: 88vh;
+      display: flex;
+      align-items: center;
+      background: #fff;
+      position: relative;
+      overflow: hidden;
+      padding: 80px 0 60px;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse 70% 70% at 80% 50%, var(--rose-pale) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .hero-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 28px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 64px;
+      align-items: center;
+      position: relative;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--rose);
+      background: var(--rose-pale);
+      padding: 6px 14px;
+      border-radius: 100px;
+      margin-bottom: 24px;
+    }
+
+    .hero-headline {
+      font-size: clamp(34px, 5vw, 58px);
+      font-weight: 600;
+      color: var(--dark);
+      line-height: 1.1;
+      margin-bottom: 20px;
+    }
+
+    .hero-headline em {
+      font-style: italic;
+      color: var(--rose);
+    }
+
+    .hero-sub {
+      font-size: 17px;
+      color: var(--dark-soft);
+      line-height: 1.75;
+      margin-bottom: 36px;
+      max-width: 480px;
+    }
+
+    .hero-btns {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      align-items: center;
+    }
+
+    .hero-note {
+      font-size: 13px;
+      color: var(--muted);
+      margin-top: 20px;
+    }
+
+    .hero-note span {
+      color: var(--rose);
+      font-weight: 600;
+    }
+
+    .hero-image-wrap {
+      position: relative;
+    }
+
+    .hero-image {
+      width: 100%;
+      aspect-ratio: 4/5;
+      object-fit: cover;
+      border-radius: 4px 32px 4px 32px;
+      box-shadow: 0 32px 64px rgba(58,46,42,.15);
+    }
+
+    .hero-card {
+      position: absolute;
+      bottom: -20px;
+      left: -24px;
+      background: #fff;
+      border-radius: 8px;
+      padding: 16px 20px;
+      box-shadow: 0 12px 32px rgba(58,46,42,.12);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .hero-card-icon {
+      width: 40px;
+      height: 40px;
+      background: var(--rose-pale);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      font-size: 18px;
+    }
+
+    .hero-card-text {
+      font-size: 13px;
+      color: var(--dark);
+      font-weight: 600;
+    }
+
+    .hero-card-text span {
+      display: block;
+      font-weight: 400;
+      color: var(--muted);
+      font-size: 12px;
+      margin-top: 2px;
+    }
+
+    /* USPs */
+    .usps-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 32px;
+    }
+
+    .usp-card {
+      background: #fff;
+      border-radius: 8px;
+      padding: 36px 28px;
+      border: 1px solid var(--border);
+      transition: border-color 0.2s, box-shadow 0.2s, transform 0.2s;
+    }
+
+    .usp-card:hover {
+      border-color: var(--rose-light);
+      box-shadow: 0 8px 32px rgba(212,144,122,.12);
+      transform: translateY(-3px);
+    }
+
+    .usp-icon {
+      font-size: 32px;
+      margin-bottom: 16px;
+    }
+
+    .usp-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 19px;
+      font-weight: 600;
+      color: var(--dark);
+      margin-bottom: 10px;
+    }
+
+    .usp-text {
+      font-size: 14.5px;
+      color: var(--muted);
+      line-height: 1.75;
+    }
+
+    /* Quote band */
+    .quote-band {
+      background: var(--dark);
+      padding: 64px 0;
+      text-align: center;
+    }
+
+    .quote-text {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(20px, 3vw, 30px);
+      font-style: italic;
+      color: #fff;
+      max-width: 720px;
+      margin: 0 auto 16px;
+      line-height: 1.5;
+    }
+
+    .quote-author {
+      font-size: 13px;
+      color: var(--rose-light);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      font-weight: 500;
+    }
+
+    /* ═══════════════════════════════
+       COACHING / PRIJZEN
+    ═══════════════════════════════ */
+    .pricing-intro {
+      text-align: center;
+      max-width: 640px;
+      margin: 0 auto 64px;
+    }
+
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 28px;
+      max-width: 960px;
+      margin: 0 auto;
+    }
+
+    .pricing-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: box-shadow 0.2s, transform 0.2s;
+    }
+
+    .pricing-card:hover {
+      box-shadow: 0 12px 40px rgba(212,144,122,.14);
+      transform: translateY(-4px);
+    }
+
+    .pricing-card.featured {
+      border-color: var(--rose);
+      box-shadow: 0 8px 32px rgba(212,144,122,.18);
+    }
+
+    .pricing-tag {
+      background: var(--rose);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      text-align: center;
+      padding: 6px;
+    }
+
+    .pricing-body {
+      padding: 32px 28px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .pricing-icon {
+      font-size: 36px;
+      margin-bottom: 16px;
+    }
+
+    .pricing-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 21px;
+      font-weight: 600;
+      color: var(--dark);
+      margin-bottom: 8px;
+    }
+
+    .pricing-desc {
+      font-size: 14px;
+      color: var(--muted);
+      line-height: 1.7;
+      margin-bottom: 24px;
+      flex: 1;
+    }
+
+    .pricing-includes {
+      list-style: none;
+      margin-bottom: 28px;
+    }
+
+    .pricing-includes li {
+      font-size: 13.5px;
+      color: var(--dark-soft);
+      padding: 5px 0;
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    .pricing-includes li::before {
+      content: '✦';
+      color: var(--rose);
+      font-size: 10px;
+      margin-top: 4px;
+      flex-shrink: 0;
+    }
+
+    .pricing-price {
+      display: flex;
+      align-items: baseline;
+      gap: 4px;
+      margin-bottom: 20px;
+    }
+
+    .price-amount {
+      font-family: 'Playfair Display', serif;
+      font-size: 40px;
+      font-weight: 600;
+      color: var(--dark);
+    }
+
+    .price-unit {
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    /* ═══════════════════════════════
+       OVER ONS
+    ═══════════════════════════════ */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 5fr 7fr;
+      gap: 72px;
+      align-items: center;
+    }
+
+    .about-image-wrap {
+      position: relative;
+    }
+
+    .about-image {
+      width: 100%;
+      aspect-ratio: 3/4;
+      object-fit: cover;
+      border-radius: 4px 48px 4px 48px;
+      box-shadow: 0 24px 56px rgba(58,46,42,.12);
+    }
+
+    .about-badge {
+      position: absolute;
+      top: -16px;
+      right: -16px;
+      background: var(--rose);
+      color: #fff;
+      width: 96px;
+      height: 96px;
+      border-radius: 50%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      font-size: 11px;
+      font-weight: 600;
+      line-height: 1.3;
+      letter-spacing: 0.04em;
+    }
+
+    .about-text p {
+      font-size: 15.5px;
+      color: var(--dark-soft);
+      line-height: 1.85;
+      margin-bottom: 20px;
+    }
+
+    .about-text p:last-of-type { margin-bottom: 0; }
+
+    .about-text strong {
+      color: var(--dark);
+      font-weight: 600;
+    }
+
+    .about-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 28px 0;
+    }
+
+    .tag {
+      background: var(--rose-pale);
+      color: var(--rose-deep);
+      font-size: 12.5px;
+      font-weight: 500;
+      padding: 5px 14px;
+      border-radius: 100px;
+      border: 1px solid var(--rose-light);
+    }
+
+    /* ═══════════════════════════════
+       CONTACT
+    ═══════════════════════════════ */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 56px;
+      align-items: start;
+    }
+
+    .contact-info {
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+    }
+
+    .contact-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+    }
+
+    .contact-icon-wrap {
+      width: 48px;
+      height: 48px;
+      background: var(--rose-pale);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      font-size: 20px;
+    }
+
+    .contact-label {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--rose);
+      margin-bottom: 4px;
+    }
+
+    .contact-value {
+      font-size: 16px;
+      font-weight: 500;
+      color: var(--dark);
+    }
+
+    .contact-value a {
+      color: var(--dark);
+      transition: color 0.15s;
+    }
+
+    .contact-value a:hover { color: var(--rose); }
+
+    .contact-note {
+      font-size: 13px;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    .contact-card {
+      background: var(--rose-pale);
+      border-radius: 12px;
+      padding: 40px 36px;
+      text-align: center;
+    }
+
+    .contact-card h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 24px;
+      font-weight: 600;
+      color: var(--dark);
+      margin-bottom: 12px;
+    }
+
+    .contact-card p {
+      font-size: 15px;
+      color: var(--dark-soft);
+      line-height: 1.7;
+      margin-bottom: 28px;
+    }
+
+    /* ═══════════════════════════════
+       BLOGS
+    ═══════════════════════════════ */
+    .blogs-intro {
+      text-align: center;
+      max-width: 580px;
+      margin: 0 auto 56px;
+    }
+
+    .blogs-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 28px;
+    }
+
+    .blog-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+      transition: box-shadow 0.2s, transform 0.2s;
+      cursor: pointer;
+    }
+
+    .blog-card:hover {
+      box-shadow: 0 10px 36px rgba(212,144,122,.13);
+      transform: translateY(-3px);
+    }
+
+    .blog-thumb {
+      width: 100%;
+      aspect-ratio: 16/9;
+      object-fit: cover;
+      background: var(--rose-pale);
+    }
+
+    .blog-body {
+      padding: 24px;
+    }
+
+    .blog-meta {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+
+    .blog-category {
+      background: var(--rose-pale);
+      color: var(--rose-deep);
+      font-size: 11px;
+      font-weight: 600;
+      padding: 3px 10px;
+      border-radius: 100px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .blog-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 18px;
+      font-weight: 600;
+      color: var(--dark);
+      margin-bottom: 10px;
+      line-height: 1.35;
+    }
+
+    .blog-excerpt {
+      font-size: 14px;
+      color: var(--muted);
+      line-height: 1.7;
+      margin-bottom: 20px;
+    }
+
+    .blog-link {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--rose);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: gap 0.15s;
+    }
+
+    .blog-link:hover { gap: 10px; }
+
+    /* Google Blog note */
+    .google-note {
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 20px 24px;
+      margin-bottom: 40px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      font-size: 14px;
+      color: var(--dark-soft);
+    }
+
+    .google-note strong { color: var(--dark); }
+
+    /* ═══════════════════════════════
+       FOOTER
+    ═══════════════════════════════ */
+    .site-footer {
+      background: var(--dark);
+      padding: 56px 0 28px;
+    }
+
+    .footer-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 28px;
+    }
+
+    .footer-top {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr;
+      gap: 48px;
+      padding-bottom: 40px;
+      border-bottom: 1px solid rgba(255,255,255,.1);
+    }
+
+    .footer-brand .logo-name { color: #fff; }
+    .footer-brand .logo-sub { color: var(--rose-light); }
+
+    .footer-tagline {
+      font-size: 14px;
+      color: rgba(255,255,255,.55);
+      line-height: 1.75;
+      margin-top: 14px;
+      max-width: 280px;
+    }
+
+    .footer-col h4 {
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--rose-light);
+      margin-bottom: 16px;
+    }
+
+    .footer-col a {
+      display: block;
+      font-size: 14px;
+      color: rgba(255,255,255,.6);
+      margin-bottom: 10px;
+      transition: color 0.15s;
+    }
+
+    .footer-col a:hover { color: var(--rose-light); }
+
+    .footer-social {
+      display: flex;
+      gap: 10px;
+      margin-top: 20px;
+    }
+
+    .social-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: rgba(255,255,255,.08);
+      border: 1px solid rgba(255,255,255,.15);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: rgba(255,255,255,.7);
+      font-size: 15px;
+      transition: background 0.15s, color 0.15s;
+    }
+
+    .social-btn:hover {
+      background: var(--rose);
+      border-color: var(--rose);
+      color: #fff;
+    }
+
+    .footer-bottom {
+      padding-top: 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12.5px;
+      color: rgba(255,255,255,.35);
+    }
+
+    /* ═══════════════════════════════
+       RESPONSIVE
+    ═══════════════════════════════ */
+    @media (max-width: 900px) {
+      .hero-inner { grid-template-columns: 1fr; }
+      .hero-image-wrap { display: none; }
+      .usps-grid { grid-template-columns: 1fr; gap: 20px; }
+      .pricing-grid { grid-template-columns: 1fr; max-width: 420px; }
+      .about-grid { grid-template-columns: 1fr; }
+      .about-image-wrap { display: none; }
+      .contact-grid { grid-template-columns: 1fr; }
+      .blogs-grid { grid-template-columns: 1fr; max-width: 480px; margin-left: auto; margin-right: auto; }
+      .footer-top { grid-template-columns: 1fr; gap: 32px; }
+      .footer-bottom { flex-direction: column; gap: 8px; text-align: center; }
+    }
+
+    @media (max-width: 640px) {
+      .main-nav { display: none; }
+      .main-nav.open { display: flex; flex-direction: column; position: absolute; top: 68px; left: 0; right: 0; background: #fff; border-bottom: 1px solid var(--border); padding: 16px 20px; gap: 4px; box-shadow: 0 8px 24px rgba(0,0,0,.08); }
+      .menu-toggle { display: block; }
+      .site-header { position: relative; }
+      .hero { padding: 48px 0 40px; min-height: auto; }
+      .section { padding: 52px 0; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════
+     HEADER
+═══════════════════════════════════════ -->
+<header class="site-header">
+  <div class="header-inner">
+    <a class="logo" href="#" onclick="showPage('home')">
+      <svg class="logo-icon" viewBox="0 0 36 44" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M18 42 C15 31 13 18 18 4 C23 18 21 31 18 42 Z" fill="#D4907A"/>
+        <path d="M18 42 C8 36 2 22 9 11 C14 19 16 31 18 42 Z" fill="#D4907A" opacity=".6"/>
+        <path d="M18 42 C28 36 34 22 27 11 C22 19 20 31 18 42 Z" fill="#D4907A" opacity=".6"/>
+        <line x1="18" y1="42" x2="18" y2="44" stroke="#D4907A" stroke-width="1.5" stroke-linecap="round" opacity=".4"/>
+      </svg>
+      <div class="logo-text">
+        <span class="logo-name">Stille Kracht</span>
+        <span class="logo-sub">Coaching</span>
+      </div>
+    </a>
+
+    <nav class="main-nav" id="mainNav">
+      <a href="#" onclick="showPage('home')" class="active" id="nav-home">Home</a>
+      <a href="#" onclick="showPage('coaching')" id="nav-coaching">Coaching & Prijzen</a>
+      <a href="#" onclick="showPage('over')" id="nav-over">Over Ons</a>
+      <a href="#" onclick="showPage('blogs')" id="nav-blogs">Blogs</a>
+      <a href="#" onclick="showPage('contact')" class="nav-cta" id="nav-contact">Contact</a>
+    </nav>
+
+    <button class="menu-toggle" onclick="toggleMenu()" aria-label="Menu">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+        <line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>
+      </svg>
+    </button>
+  </div>
+</header>
+
+
+<!-- ═══════════════════════════════════════
+     HOME PAGE
+═══════════════════════════════════════ -->
+<div class="page active" id="page-home">
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="hero-inner">
+      <div class="hero-content">
+        <span class="hero-badge">
+          <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><circle cx="6" cy="6" r="5" fill="#D4907A" opacity=".3"/><circle cx="6" cy="6" r="3" fill="#D4907A"/></svg>
+          Spirituele 1-op-1 Coaching
+        </span>
+        <h1 class="hero-headline">
+          Vind rust, kracht<br/>en liefde —<br/><em>van diep binnenuit</em>
+        </h1>
+        <p class="hero-sub">
+          Spirituele 1-op-1 coaching die jou begeleidt naar innerlijke rust, gezonde grenzen en echte zelfliefde. Voor hoogsensitieve zielen die klaar zijn voor transformatie.
+        </p>
+        <div class="hero-btns">
+          <a href="#" class="btn btn-primary" onclick="showPage('contact')">
+            Boek gratis kennismaking
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </a>
+          <a href="#" class="btn btn-outline" onclick="showPage('coaching')">Bekijk coaching</a>
+        </div>
+        <p class="hero-note">✦ <span>Veilige</span> &amp; vertrouwelijke begeleiding</p>
+      </div>
+
+      <div class="hero-image-wrap">
+        <img src="https://placehold.co/480x600/f9f0ec/D4907A?text=Nathalie" alt="Nathalie — Stille Kracht Coaching" class="hero-image" />
+        <div class="hero-card">
+          <div class="hero-card-icon">🌸</div>
+          <div class="hero-card-text">
+            Gecertificeerd coach
+            <span>Ademcoach &amp; ervaringsdeskundige</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- USPs -->
+  <section class="section section-bg">
+    <div class="container">
+      <div style="text-align:center;margin-bottom:48px;">
+        <span class="section-label">Waarom Stille Kracht Coaching</span>
+        <h2 class="section-title">Wat mij onderscheidt</h2>
+        <div class="divider center"></div>
+      </div>
+
+      <div class="usps-grid">
+        <div class="usp-card">
+          <div class="usp-icon">🤍</div>
+          <div class="usp-title">Healing vanuit ervaring</div>
+          <p class="usp-text">Veilige begeleiding bij herstel van pijnlijke relaties en narcistisch misbruik — door iemand die het zelf heeft doorleefd.</p>
+        </div>
+        <div class="usp-card">
+          <div class="usp-icon">🌬️</div>
+          <div class="usp-title">Meer dan coaching</div>
+          <p class="usp-text">Ademwerk, readings en coaching in één. Een holistische aanpak die jouw lichaam, geest en ziel samenbrengt in harmonie.</p>
+        </div>
+        <div class="usp-card">
+          <div class="usp-icon">✨</div>
+          <div class="usp-title">Jij staat centraal</div>
+          <p class="usp-text">Persoonlijke aandacht voor hoogsensitieve zielen die klaar zijn voor echte transformatie — op jouw tempo, in jouw ruimte.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Quote band -->
+  <div class="quote-band">
+    <div class="container">
+      <p class="quote-text">"Stilte is niet de afwezigheid van geluid — het is de aanwezigheid van jezelf."</p>
+      <p class="quote-author">— Nathalie Zwerts, Stille Kracht Coaching</p>
+    </div>
+  </div>
+
+  <!-- Mini CTA -->
+  <section class="section-sm section-rose">
+    <div class="container" style="text-align:center;">
+      <h2 style="font-family:'Playfair Display',serif;font-size:clamp(22px,3.5vw,34px);color:var(--dark);margin-bottom:12px;">Klaar voor jouw eerste stap?</h2>
+      <p style="font-size:15px;color:var(--dark-soft);margin-bottom:28px;">Boek een vrijblijvende kennismaking en ontdek hoe Stille Kracht Coaching jou kan helpen.</p>
+      <a href="#" class="btn btn-primary" onclick="showPage('contact')">Plan een gratis gesprek</a>
+    </div>
+  </section>
+
+</div><!-- /page-home -->
+
+
+<!-- ═══════════════════════════════════════
+     COACHING & PRIJZEN
+═══════════════════════════════════════ -->
+<div class="page" id="page-coaching">
+
+  <section class="section">
+    <div class="container">
+      <div class="pricing-intro">
+        <span class="section-label">Coaching & Prijzen</span>
+        <h2 class="section-title">Jouw traject, jouw tempo</h2>
+        <div class="divider center"></div>
+        <p class="section-sub" style="margin:0 auto;text-align:center;">Ik bied verschillende vormen van begeleiding aan — allemaal vanuit liefde, rust en echte verbinding met jouw ziel.</p>
+      </div>
+
+      <div class="pricing-grid">
+
+        <!-- 1 op 1 Coaching -->
+        <div class="pricing-card featured">
+          <div class="pricing-tag">Meest gekozen</div>
+          <div class="pricing-body">
+            <div class="pricing-icon">🤝</div>
+            <h3 class="pricing-name">1 op 1 Online Coaching</h3>
+            <p class="pricing-desc">Persoonlijke begeleiding via video, volledig afgestemd op jouw situatie. We werken samen aan innerlijke rust, grenzen, zelfliefde en herstel.</p>
+            <ul class="pricing-includes">
+              <li>60 minuten intensieve sessie</li>
+              <li>Volledig 1-op-1, online via video</li>
+              <li>Gericht op jouw specifieke vraag</li>
+              <li>Veilige, vertrouwelijke ruimte</li>
+              <li>Opvolging via WhatsApp</li>
+            </ul>
+            <div class="pricing-price">
+              <span class="price-amount">€75</span>
+              <span class="price-unit">/ sessie van 60 min</span>
+            </div>
+            <a href="#" class="btn btn-primary" onclick="showPage('contact')" style="width:100%;justify-content:center;">Boek een sessie</a>
+          </div>
+        </div>
+
+        <!-- Reading -->
+        <div class="pricing-card">
+          <div class="pricing-body">
+            <div class="pricing-icon">🔮</div>
+            <h3 class="pricing-name">Reading</h3>
+            <p class="pricing-desc">Een spirituele lezing waarin ik energetisch afstem op jou en jouw situatie. Antwoorden, helderheid en inzichten vanuit een hoog energetisch niveau.</p>
+            <ul class="pricing-includes">
+              <li>Energetische afstemming op jou</li>
+              <li>Helderheid over jouw pad</li>
+              <li>Inzichten en boodschappen</li>
+              <li>Online of telefonisch</li>
+            </ul>
+            <div class="pricing-price">
+              <span class="price-amount">€75</span>
+              <span class="price-unit">/ reading</span>
+            </div>
+            <a href="#" class="btn btn-outline" onclick="showPage('contact')" style="width:100%;justify-content:center;">Boek een reading</a>
+          </div>
+        </div>
+
+        <!-- Ademwerk -->
+        <div class="pricing-card">
+          <div class="pricing-body">
+            <div class="pricing-icon">🌬️</div>
+            <h3 class="pricing-name">Ademwerk Sessie</h3>
+            <p class="pricing-desc">Een krachtige ademwerksessie aan huis. Adem is leven — en met de juiste technieken laat je los wat je belemmert en maak je ruimte voor het nieuwe.</p>
+            <ul class="pricing-includes">
+              <li>Sessie aan huis bij jou</li>
+              <li>Bewuste ademhalingstechnieken</li>
+              <li>Loslaten van spanning &amp; trauma</li>
+              <li>Rust, helderheid en verlichting</li>
+            </ul>
+            <div class="pricing-price">
+              <span class="price-amount">€100</span>
+              <span class="price-unit">/ sessie aan huis</span>
+            </div>
+            <a href="#" class="btn btn-outline" onclick="showPage('contact')" style="width:100%;justify-content:center;">Boek ademwerk</a>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Extra note -->
+      <div style="text-align:center;margin-top:48px;padding:28px;background:var(--rose-pale);border-radius:8px;max-width:640px;margin-left:auto;margin-right:auto;">
+        <p style="font-size:14.5px;color:var(--dark-soft);line-height:1.8;">
+          <strong style="color:var(--dark);">Niet zeker welke sessie bij jou past?</strong><br/>
+          Plan een gratis kennismakingsgesprek en we kijken samen wat het beste aansluit bij jouw behoefte.
+        </p>
+        <a href="#" class="btn btn-primary" onclick="showPage('contact')" style="margin-top:20px;">Gratis kennismaken</a>
+      </div>
+    </div>
+  </section>
+
+</div><!-- /page-coaching -->
+
+
+<!-- ═══════════════════════════════════════
+     OVER ONS
+═══════════════════════════════════════ -->
+<div class="page" id="page-over">
+
+  <section class="section">
+    <div class="container">
+      <div class="about-grid">
+
+        <div class="about-image-wrap">
+          <img src="https://placehold.co/400x520/f9f0ec/D4907A?text=Nathalie+Zwerts" alt="Nathalie Zwerts" class="about-image" />
+          <div class="about-badge">
+            Gecertificeerd<br/>Ademcoach
+          </div>
+        </div>
+
+        <div class="about-text">
+          <span class="section-label">Over mij</span>
+          <h2 class="section-title">Het verhaal achter Stille Kracht Coaching</h2>
+          <div class="divider"></div>
+
+          <p>Ik ben <strong>Nathalie Zwerts</strong>, oprichter van Stille Kracht Coaching. Mijn pad naar coaching begon niet vanuit een boek, maar vanuit het leven zelf — door eigen pijn, groei en de diepste lagen van mijn ziel.</p>
+
+          <p>Als hoogsensitief persoon heb ik van jongs af aan de wereld intens beleefd. Die gevoeligheid voelde lang als een last — totdat ik ontdekte dat het mijn grootste kracht is. <strong>Stilte werd mijn leermeester</strong>, en het universum mijn kompas.</p>
+
+          <p>Ik heb zelf meegemaakt wat het betekent om vast te zitten in pijnlijke relaties, grenzen niet te kennen en de liefde voor jezelf te zijn kwijtgeraakt. Dat maakt mij geen therapeut op papier, maar een <strong>ervaringsdeskundige van het hart</strong>.</p>
+
+          <p>Als gecertificeerd ademcoach, transformatie- en healingcoach begeleid ik vrouwen en mannen die klaar zijn voor de volgende stap. Ik combineer spirituele inzichten met praktische tools — vanuit authenticiteit, zachtheid en de overtuiging dat ieder mens de kracht in zich draagt om te helen.</p>
+
+          <p><em>"Jij bent al heel. Soms heb je alleen iemand nodig die dat met je ziet."</em></p>
+
+          <div class="about-tags">
+            <span class="tag">Hoogsensitief</span>
+            <span class="tag">Ademcoach</span>
+            <span class="tag">Spiritueel</span>
+            <span class="tag">Transformatie</span>
+            <span class="tag">Healing</span>
+            <span class="tag">Zelfliefde</span>
+            <span class="tag">Ervaringsdeskundige</span>
+            <span class="tag">Grenzen</span>
+          </div>
+
+          <a href="#" class="btn btn-primary" onclick="showPage('contact')">Maak kennis met Nathalie</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Quote -->
+  <div class="quote-band">
+    <div class="container">
+      <p class="quote-text">"Ons hart is een kompas dat altijd weet welke richting liefde is."</p>
+      <p class="quote-author">— Nathalie Zwerts</p>
+    </div>
+  </div>
+
+</div><!-- /page-over -->
+
+
+<!-- ═══════════════════════════════════════
+     BLOGS
+═══════════════════════════════════════ -->
+<div class="page" id="page-blogs">
+
+  <section class="section">
+    <div class="container">
+      <div class="blogs-intro">
+        <span class="section-label">Inspiratie & Inzichten</span>
+        <h2 class="section-title">Blog</h2>
+        <div class="divider center"></div>
+        <p class="section-sub" style="text-align:center;">Eerlijke verhalen, spirituele inzichten en praktische tools voor jouw groei. Geschreven vanuit het hart.</p>
+      </div>
+
+      <!-- Blog grid — dynamisch geladen uit data/blogs.json -->
+      <div class="blogs-grid" id="blogsGrid">
+        <div style="grid-column:1/-1;text-align:center;padding:40px;color:var(--muted);">Blogs laden...</div>
+      </div>
+
+      <!-- Blog detail overlay -->
+      <div id="blogDetail" style="display:none;position:fixed;inset:0;z-index:500;background:rgba(58,46,42,.55);backdrop-filter:blur(4px);overflow-y:auto;padding:40px 20px;" onclick="closeBlog(event)">
+        <div style="max-width:720px;margin:0 auto;background:#fff;border-radius:12px;overflow:hidden;box-shadow:0 24px 64px rgba(0,0,0,.18);" onclick="event.stopPropagation()">
+          <div style="background:var(--rose-pale);padding:36px 40px 28px;position:relative;">
+            <button onclick="closeBlogBtn()" style="position:absolute;top:16px;right:16px;background:none;border:none;font-size:22px;cursor:pointer;color:var(--muted);">✕</button>
+            <div id="detailEmoji" style="font-size:40px;margin-bottom:12px;"></div>
+            <div id="detailMeta" style="font-size:12px;color:var(--muted);margin-bottom:10px;display:flex;gap:12px;"></div>
+            <h2 id="detailTitle" style="font-family:'Playfair Display',serif;font-size:clamp(22px,3.5vw,32px);color:var(--dark);line-height:1.2;"></h2>
+          </div>
+          <div style="padding:36px 40px;">
+            <div id="detailBody" style="font-size:16px;line-height:1.85;color:var(--dark-soft);"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</div><!-- /page-blogs -->
+
+
+<!-- ═══════════════════════════════════════
+     CONTACT
+═══════════════════════════════════════ -->
+<div class="page" id="page-contact">
+
+  <section class="section">
+    <div class="container">
+      <div style="text-align:center;margin-bottom:56px;">
+        <span class="section-label">Neem contact op</span>
+        <h2 class="section-title">Laten we kennismaken</h2>
+        <div class="divider center"></div>
+        <p class="section-sub" style="text-align:center;margin:0 auto;">Heb je een vraag, wil je meer informatie of ben je klaar om te starten? Neem gerust contact op — ik reageer persoonlijk.</p>
+      </div>
+
+      <div class="contact-grid">
+
+        <div class="contact-info">
+
+          <div class="contact-item">
+            <div class="contact-icon-wrap">📧</div>
+            <div>
+              <p class="contact-label">E-mail</p>
+              <p class="contact-value"><a href="mailto:Stillekrachtcoaching@outlook.com">Stillekrachtcoaching@outlook.com</a></p>
+              <p class="contact-note">Ik reageer binnen 24 uur op werkdagen</p>
+            </div>
+          </div>
+
+          <div class="contact-item">
+            <div class="contact-icon-wrap">📱</div>
+            <div>
+              <p class="contact-label">WhatsApp / Telefoon</p>
+              <p class="contact-value"><a href="https://wa.me/31630030600">06 300 306 00</a></p>
+              <p class="contact-note">Stuur gerust een WhatsApp bericht</p>
+            </div>
+          </div>
+
+          <div class="contact-item">
+            <div class="contact-icon-wrap">📸</div>
+            <div>
+              <p class="contact-label">Instagram</p>
+              <p class="contact-value"><a href="https://instagram.com/stille_kracht_coaching" target="_blank">@stille_kracht_coaching</a></p>
+              <p class="contact-note">Volg mij voor dagelijkse inspiratie</p>
+            </div>
+          </div>
+
+          <div class="contact-item">
+            <div class="contact-icon-wrap">🕐</div>
+            <div>
+              <p class="contact-label">Bereikbaarheid</p>
+              <p class="contact-value">Maandag — Vrijdag</p>
+              <p class="contact-note">09:00 – 17:00 uur</p>
+            </div>
+          </div>
+
+        </div>
+
+        <div class="contact-card">
+          <div style="font-size:48px;margin-bottom:16px;">🌸</div>
+          <h3>Boek een coaching sessie</h3>
+          <p>Klaar om de eerste stap te zetten? Plan jouw sessie direct in en begin jouw reis naar innerlijke rust, kracht en liefde.</p>
+
+          <a href="mailto:Stillekrachtcoaching@outlook.com?subject=Boekingsaanvraag%20coaching%20sessie" class="btn btn-primary" style="width:100%;justify-content:center;margin-bottom:12px;">
+            📧 Boek via e-mail
+          </a>
+          <a href="https://wa.me/31630030600?text=Hallo%20Nathalie%2C%20ik%20wil%20graag%20een%20coaching%20sessie%20boeken." class="btn btn-outline" style="width:100%;justify-content:center;" target="_blank">
+            💬 Boek via WhatsApp
+          </a>
+
+          <p style="margin-top:20px;font-size:13px;color:var(--muted);">Twijfel je nog? Stuur gerust een berichtje — een vrijblijvend kennismakingsgesprek is altijd mogelijk.</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+</div><!-- /page-contact -->
+
+
+<!-- ═══════════════════════════════════════
+     FOOTER (altijd zichtbaar)
+═══════════════════════════════════════ -->
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <div class="logo">
+          <svg width="30" height="36" viewBox="0 0 36 44" fill="none">
+            <path d="M18 42 C15 31 13 18 18 4 C23 18 21 31 18 42 Z" fill="#D4907A"/>
+            <path d="M18 42 C8 36 2 22 9 11 C14 19 16 31 18 42 Z" fill="#D4907A" opacity=".6"/>
+            <path d="M18 42 C28 36 34 22 27 11 C22 19 20 31 18 42 Z" fill="#D4907A" opacity=".6"/>
+          </svg>
+          <div class="logo-text">
+            <span class="logo-name">Stille Kracht</span>
+            <span class="logo-sub">Coaching</span>
+          </div>
+        </div>
+        <p class="footer-tagline">Spirituele 1-op-1 coaching voor innerlijke rust, grenzen en zelfliefde. Door Nathalie Zwerts.</p>
+        <div class="footer-social">
+          <a href="https://instagram.com/stille_kracht_coaching" class="social-btn" target="_blank" title="Instagram">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+          </a>
+          <a href="https://wa.me/31630030600" class="social-btn" target="_blank" title="WhatsApp">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+          </a>
+          <a href="mailto:Stillekrachtcoaching@outlook.com" class="social-btn" title="E-mail">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h4>Navigatie</h4>
+        <a href="#" onclick="showPage('home')">Home</a>
+        <a href="#" onclick="showPage('coaching')">Coaching & Prijzen</a>
+        <a href="#" onclick="showPage('over')">Over Ons</a>
+        <a href="#" onclick="showPage('blogs')">Blogs</a>
+        <a href="#" onclick="showPage('contact')">Contact</a>
+      </div>
+
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <a href="mailto:Stillekrachtcoaching@outlook.com">Stillekrachtcoaching@outlook.com</a>
+        <a href="https://wa.me/31630030600">06 300 306 00</a>
+        <a href="https://instagram.com/stille_kracht_coaching" target="_blank">@stille_kracht_coaching</a>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span>© 2026 Stille Kracht Coaching — Nathalie Zwerts</span>
+      <span>Met ❤️ gemaakt voor jouw groei</span>
+    </div>
+  </div>
+</footer>
+
+
+<script>
+  // ── PAGE NAVIGATION ──
+  function showPage(id) {
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.main-nav a').forEach(a => a.classList.remove('active'));
+    const page = document.getElementById('page-' + id);
+    const navLink = document.getElementById('nav-' + id);
+    if (page) page.classList.add('active');
+    if (navLink) navLink.classList.add('active');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    return false;
+  }
+
+  function toggleMenu() {
+    document.getElementById('mainNav').classList.toggle('open');
+  }
+
+  // ── LOAD DATA ──
+  async function loadSiteData() {
+    try {
+      const [blogsRes, settingsRes] = await Promise.all([
+        fetch('/data/blogs.json?t=' + Date.now()),
+        fetch('/data/settings.json?t=' + Date.now())
+      ]);
+      const blogs = blogsRes.ok ? await blogsRes.json() : [];
+      const settings = settingsRes.ok ? await settingsRes.json() : {};
+
+      renderBlogs(blogs);
+      applySettings(settings);
+    } catch(e) {
+      console.warn('Kon data niet laden:', e);
+    }
+  }
+
+  // ── RENDER BLOGS ──
+  function renderBlogs(blogs) {
+    const grid = document.getElementById('blogsGrid');
+    if (!grid) return;
+
+    const published = blogs.filter(b => b.published !== false);
+    if (!published.length) {
+      grid.innerHTML = '<div style="grid-column:1/-1;text-align:center;padding:40px;color:#8a7570;">Nog geen blogs gepubliceerd.</div>';
+      return;
+    }
+
+    const arrow = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>`;
+
+    grid.innerHTML = published.map(b => `
+      <div class="blog-card" onclick="openBlog('${b.id}')">
+        <div class="blog-thumb" style="display:flex;align-items:center;justify-content:center;font-size:44px;color:var(--rose);background:var(--rose-pale);">${b.emoji || '📝'}</div>
+        <div class="blog-body">
+          <div class="blog-meta">
+            <span class="blog-category">${esc(b.category || '')}</span>
+            <span>${formatDate(b.date)}</span>
+          </div>
+          <h3 class="blog-title">${esc(b.title)}</h3>
+          <p class="blog-excerpt">${esc(b.excerpt)}</p>
+          <span class="blog-link">Lees meer ${arrow}</span>
+        </div>
+      </div>
+    `).join('');
+
+    // Store blogs globally for detail view
+    window._blogs = blogs;
+  }
+
+  // ── BLOG DETAIL ──
+  function openBlog(id) {
+    const b = (window._blogs || []).find(x => x.id === id);
+    if (!b) return;
+
+    document.getElementById('detailEmoji').textContent = b.emoji || '📝';
+    document.getElementById('detailTitle').textContent = b.title;
+    document.getElementById('detailMeta').innerHTML =
+      `<span style="background:var(--rose-pale);color:var(--rose-deep);font-size:11px;font-weight:600;padding:2px 10px;border-radius:100px;text-transform:uppercase;">${esc(b.category||'')}</span>` +
+      `<span>${formatDate(b.date)}</span>`;
+
+    // Convert simple markdown-like text to HTML paragraphs
+    const html = (b.body || b.excerpt || '')
+      .split(/\n\n+/)
+      .map(para => {
+        para = para.trim();
+        if (!para) return '';
+        // Bold **text**
+        para = para.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
+        // Italic *text*
+        para = para.replace(/\*(.+?)\*/g, '<em>$1</em>');
+        // Numbered list items
+        if (/^\d+\./.test(para)) {
+          const items = para.split(/\n/).map(l => `<li>${l.replace(/^\d+\.\s*/,'')}</li>`).join('');
+          return `<ol style="padding-left:20px;margin:0 0 16px;">${items}</ol>`;
+        }
+        // Bullet list
+        if (para.startsWith('- ')) {
+          const items = para.split(/\n/).map(l => `<li>${l.replace(/^-\s*/,'')}</li>`).join('');
+          return `<ul style="padding-left:20px;margin:0 0 16px;">${items}</ul>`;
+        }
+        return `<p style="margin-bottom:20px;">${para}</p>`;
+      }).join('');
+
+    document.getElementById('detailBody').innerHTML = html;
+    document.getElementById('blogDetail').style.display = 'block';
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeBlog(e) {
+    if (e.target === document.getElementById('blogDetail')) closeBlogBtn();
+  }
+
+  function closeBlogBtn() {
+    document.getElementById('blogDetail').style.display = 'none';
+    document.body.style.overflow = '';
+  }
+
+  // ── APPLY SETTINGS ──
+  function applySettings(s) {
+    if (!s) return;
+    const imgs = s.images || {};
+
+    // Hero image
+    if (imgs.hero) {
+      const heroImg = document.querySelector('.hero-image');
+      if (heroImg) heroImg.src = imgs.hero;
+    }
+
+    // About image
+    if (imgs.about) {
+      const aboutImg = document.querySelector('.about-image');
+      if (aboutImg) aboutImg.src = imgs.about;
+    }
+
+    // Contact details
+    const c = s.contact || {};
+    if (c.email) {
+      document.querySelectorAll('[data-contact="email"]').forEach(el => {
+        el.textContent = c.email;
+        el.href = 'mailto:' + c.email;
+      });
+    }
+    if (c.phone) {
+      document.querySelectorAll('[data-contact="phone"]').forEach(el => {
+        el.textContent = c.phone;
+      });
+    }
+    if (c.whatsapp) {
+      document.querySelectorAll('[data-contact="whatsapp"]').forEach(el => {
+        el.href = 'https://wa.me/' + c.whatsapp;
+      });
+    }
+    if (c.instagram) {
+      document.querySelectorAll('[data-contact="instagram"]').forEach(el => {
+        el.textContent = '@' + c.instagram;
+        el.href = 'https://instagram.com/' + c.instagram;
+      });
+    }
+  }
+
+  // ── HELPERS ──
+  function esc(str) {
+    return String(str || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+  }
+
+  function formatDate(str) {
+    if (!str) return '';
+    try { return new Date(str).toLocaleDateString('nl-NL', { day:'numeric', month:'long', year:'numeric' }); }
+    catch(e) { return str; }
+  }
+
+  // ── INIT ──
+  document.addEventListener('DOMContentLoaded', loadSiteData);
+</script>
+
+</body>
+</html>

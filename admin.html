@@ -1,0 +1,1184 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin — Stille Kracht Coaching</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --rose:      #D4907A;
+      --rose-pale: #f9f0ec;
+      --rose-deep: #c07a62;
+      --dark:      #3A2E2A;
+      --sidebar-w: 240px;
+      --bg:        #f5f5f5;
+      --white:     #ffffff;
+      --border:    #e5e7eb;
+      --text:      #1f2937;
+      --muted:     #6b7280;
+      --green:     #10b981;
+      --red:       #ef4444;
+      --yellow:    #f59e0b;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      display: flex;
+      min-height: 100vh;
+      font-size: 14px;
+    }
+
+    /* ── SIDEBAR ── */
+    .sidebar {
+      width: var(--sidebar-w);
+      background: var(--dark);
+      display: flex;
+      flex-direction: column;
+      position: fixed;
+      top: 0; left: 0; bottom: 0;
+      overflow-y: auto;
+    }
+
+    .sidebar-logo {
+      padding: 20px 20px 16px;
+      border-bottom: 1px solid rgba(255,255,255,.08);
+    }
+
+    .sidebar-logo .brand {
+      font-size: 15px;
+      font-weight: 600;
+      color: #fff;
+      line-height: 1.3;
+    }
+
+    .sidebar-logo .sub {
+      font-size: 11px;
+      color: var(--rose);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-top: 2px;
+    }
+
+    .sidebar-nav {
+      padding: 16px 12px;
+      flex: 1;
+    }
+
+    .nav-section-label {
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,.35);
+      padding: 0 8px;
+      margin: 16px 0 6px;
+    }
+
+    .nav-section-label:first-child { margin-top: 0; }
+
+    .nav-link {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 9px 10px;
+      border-radius: 6px;
+      color: rgba(255,255,255,.7);
+      font-size: 13.5px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background 0.15s, color 0.15s;
+      margin-bottom: 2px;
+      text-decoration: none;
+      border: none;
+      background: none;
+      width: 100%;
+      text-align: left;
+    }
+
+    .nav-link:hover {
+      background: rgba(255,255,255,.08);
+      color: #fff;
+    }
+
+    .nav-link.active {
+      background: var(--rose);
+      color: #fff;
+    }
+
+    .nav-icon { font-size: 16px; flex-shrink: 0; }
+
+    .sidebar-footer {
+      padding: 16px;
+      border-top: 1px solid rgba(255,255,255,.08);
+    }
+
+    .sidebar-footer a {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: rgba(255,255,255,.5);
+      font-size: 12.5px;
+      text-decoration: none;
+      transition: color 0.15s;
+    }
+
+    .sidebar-footer a:hover { color: var(--rose); }
+
+    /* ── MAIN ── */
+    .main {
+      margin-left: var(--sidebar-w);
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+
+    .topbar {
+      background: var(--white);
+      border-bottom: 1px solid var(--border);
+      padding: 0 28px;
+      height: 56px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    .topbar-title {
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .content {
+      padding: 28px;
+      flex: 1;
+    }
+
+    /* ── PANELS ── */
+    .panel { display: none; }
+    .panel.active { display: block; }
+
+    /* ── CARDS ── */
+    .card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 24px;
+      margin-bottom: 20px;
+    }
+
+    .card-title {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* ── FORMS ── */
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+
+    .form-row.full { grid-template-columns: 1fr; }
+    .form-row.three { grid-template-columns: 1fr 1fr 1fr; }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    label {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    input[type=text], input[type=email], input[type=tel], input[type=date],
+    select, textarea {
+      width: 100%;
+      padding: 9px 12px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      font-size: 14px;
+      font-family: 'Inter', sans-serif;
+      color: var(--text);
+      background: #fff;
+      outline: none;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--rose);
+      box-shadow: 0 0 0 3px rgba(212,144,122,.15);
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 120px;
+      line-height: 1.6;
+    }
+
+    textarea.body-editor {
+      min-height: 280px;
+      font-family: 'Inter', sans-serif;
+    }
+
+    /* ── BUTTONS ── */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 9px 18px;
+      border-radius: 6px;
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      border: none;
+      transition: all 0.15s;
+      font-family: 'Inter', sans-serif;
+    }
+
+    .btn-primary {
+      background: var(--rose);
+      color: #fff;
+    }
+
+    .btn-primary:hover { background: var(--rose-deep); }
+
+    .btn-secondary {
+      background: var(--bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .btn-secondary:hover { background: #ebebeb; }
+
+    .btn-danger {
+      background: transparent;
+      color: var(--red);
+      border: 1px solid #fecaca;
+    }
+
+    .btn-danger:hover { background: #fef2f2; }
+
+    .btn-success {
+      background: var(--green);
+      color: #fff;
+    }
+
+    .btn-sm {
+      padding: 6px 12px;
+      font-size: 12.5px;
+    }
+
+    /* ── BLOG LIST ── */
+    .blog-list { display: flex; flex-direction: column; gap: 10px; }
+
+    .blog-item {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 14px 18px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      transition: border-color 0.15s;
+    }
+
+    .blog-item:hover { border-color: var(--rose); }
+
+    .blog-item-emoji { font-size: 22px; flex-shrink: 0; }
+
+    .blog-item-info { flex: 1; min-width: 0; }
+
+    .blog-item-title {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .blog-item-meta {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 2px;
+      display: flex;
+      gap: 12px;
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 100px;
+    }
+
+    .badge-green { background: #d1fae5; color: #065f46; }
+    .badge-yellow { background: #fef3c7; color: #92400e; }
+
+    .blog-item-actions {
+      display: flex;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    /* ── IMAGE UPLOAD ── */
+    .upload-zone {
+      border: 2px dashed var(--border);
+      border-radius: 8px;
+      padding: 28px;
+      text-align: center;
+      cursor: pointer;
+      transition: border-color 0.15s, background 0.15s;
+    }
+
+    .upload-zone:hover, .upload-zone.drag-over {
+      border-color: var(--rose);
+      background: var(--rose-pale);
+    }
+
+    .upload-preview {
+      width: 100%;
+      max-height: 200px;
+      object-fit: contain;
+      border-radius: 6px;
+      margin-top: 12px;
+      display: none;
+    }
+
+    .upload-zone p {
+      color: var(--muted);
+      font-size: 13px;
+      margin-top: 6px;
+    }
+
+    .upload-zone .icon { font-size: 32px; }
+
+    /* ── TOAST ── */
+    .toast-wrap {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      z-index: 9999;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      pointer-events: none;
+    }
+
+    .toast {
+      background: var(--dark);
+      color: #fff;
+      padding: 12px 20px;
+      border-radius: 8px;
+      font-size: 13.5px;
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      box-shadow: 0 8px 24px rgba(0,0,0,.18);
+      animation: slideUp 0.25s ease;
+      pointer-events: auto;
+    }
+
+    .toast.success { border-left: 3px solid var(--green); }
+    .toast.error   { border-left: 3px solid var(--red); }
+
+    @keyframes slideUp {
+      from { opacity: 0; transform: translateY(12px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ── DIVIDER ── */
+    .section-divider {
+      height: 1px;
+      background: var(--border);
+      margin: 20px 0;
+    }
+
+    /* ── GRID HELPERS ── */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .stat-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 20px;
+    }
+
+    .stat-value {
+      font-size: 28px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .stat-label {
+      font-size: 12.5px;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    .stat-icon {
+      font-size: 24px;
+      margin-bottom: 8px;
+    }
+
+    /* ── EDITOR TOOLBAR ── */
+    .editor-toolbar {
+      display: flex;
+      gap: 4px;
+      margin-bottom: 4px;
+      flex-wrap: wrap;
+    }
+
+    .toolbar-btn {
+      padding: 5px 10px;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      background: var(--white);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      color: var(--text);
+      font-family: 'Inter', sans-serif;
+      transition: background 0.1s;
+    }
+
+    .toolbar-btn:hover { background: var(--rose-pale); border-color: var(--rose); }
+
+    .info-box {
+      background: var(--rose-pale);
+      border: 1px solid #e8bfb0;
+      border-radius: 8px;
+      padding: 14px 18px;
+      font-size: 13.5px;
+      color: var(--dark);
+      margin-bottom: 20px;
+      display: flex;
+      gap: 10px;
+    }
+  </style>
+</head>
+<body>
+
+<!-- ═══════════════ SIDEBAR ═══════════════ -->
+<aside class="sidebar">
+  <div class="sidebar-logo">
+    <div class="brand">Stille Kracht</div>
+    <div class="sub">Admin Paneel</div>
+  </div>
+
+  <nav class="sidebar-nav">
+    <div class="nav-section-label">Overzicht</div>
+    <button class="nav-link active" onclick="showPanel('dashboard')" id="nl-dashboard">
+      <span class="nav-icon">🏠</span> Dashboard
+    </button>
+
+    <div class="nav-section-label">Content</div>
+    <button class="nav-link" onclick="showPanel('blogs')" id="nl-blogs">
+      <span class="nav-icon">📝</span> Blogs
+    </button>
+    <button class="nav-link" onclick="showPanel('new-blog')" id="nl-new-blog">
+      <span class="nav-icon">✏️</span> Nieuw Blog
+    </button>
+
+    <div class="nav-section-label">Website</div>
+    <button class="nav-link" onclick="showPanel('images')" id="nl-images">
+      <span class="nav-icon">🖼️</span> Afbeeldingen
+    </button>
+    <button class="nav-link" onclick="showPanel('settings')" id="nl-settings">
+      <span class="nav-icon">⚙️</span> Instellingen
+    </button>
+  </nav>
+
+  <div class="sidebar-footer">
+    <a href="/" target="_blank">↗ Bekijk website</a>
+  </div>
+</aside>
+
+<!-- ═══════════════ MAIN ═══════════════ -->
+<div class="main">
+  <div class="topbar">
+    <span class="topbar-title" id="topbarTitle">Dashboard</span>
+    <div class="topbar-actions" id="topbarActions"></div>
+  </div>
+
+  <div class="content">
+
+    <!-- ── DASHBOARD ── -->
+    <div class="panel active" id="panel-dashboard">
+      <div class="info-box">
+        <span>👋</span>
+        <span>Welkom in het admin paneel van Stille Kracht Coaching. Hier beheer je je blogs en afbeeldingen.</span>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-icon">📝</div>
+          <div class="stat-value" id="stat-blogs">—</div>
+          <div class="stat-label">Gepubliceerde blogs</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon">📄</div>
+          <div class="stat-value" id="stat-drafts">—</div>
+          <div class="stat-label">Concepten</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon">🖼️</div>
+          <div class="stat-value" id="stat-images">—</div>
+          <div class="stat-label">Geüploade afbeeldingen</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">🚀 Snelle acties</div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;">
+          <button class="btn btn-primary" onclick="showPanel('new-blog')">✏️ Nieuw blog schrijven</button>
+          <button class="btn btn-secondary" onclick="showPanel('images')">🖼️ Afbeelding uploaden</button>
+          <button class="btn btn-secondary" onclick="showPanel('settings')">⚙️ Instellingen</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── BLOGS LIJST ── -->
+    <div class="panel" id="panel-blogs">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;">
+        <div></div>
+        <button class="btn btn-primary" onclick="showPanel('new-blog')">+ Nieuw blog</button>
+      </div>
+      <div class="blog-list" id="blogList">
+        <div style="text-align:center;padding:40px;color:var(--muted);">Blogs laden...</div>
+      </div>
+    </div>
+
+    <!-- ── NIEUW / BEWERK BLOG ── -->
+    <div class="panel" id="panel-new-blog">
+      <input type="hidden" id="editBlogId" value="" />
+
+      <div class="card">
+        <div class="card-title">📝 Blog details</div>
+
+        <div class="form-row">
+          <div class="field">
+            <label>Titel *</label>
+            <input type="text" id="blogTitle" placeholder="Bijv. Grenzen stellen zonder schuldgevoel" />
+          </div>
+          <div class="field">
+            <label>Categorie</label>
+            <select id="blogCategory">
+              <option>Zelfliefde</option>
+              <option>Ademwerk</option>
+              <option>Herstel</option>
+              <option>Spiritualiteit</option>
+              <option>Hoogsensitiviteit</option>
+              <option>Coaching</option>
+              <option>Inspiratie</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-row three">
+          <div class="field">
+            <label>Datum</label>
+            <input type="date" id="blogDate" />
+          </div>
+          <div class="field">
+            <label>Emoji (optioneel)</label>
+            <input type="text" id="blogEmoji" placeholder="🌸" style="font-size:20px;text-align:center;" maxlength="4" />
+          </div>
+          <div class="field">
+            <label>Status</label>
+            <select id="blogPublished">
+              <option value="true">✅ Gepubliceerd</option>
+              <option value="false">📄 Concept</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-row full">
+          <div class="field">
+            <label>Korte samenvatting (zichtbaar op blogoverzicht) *</label>
+            <textarea id="blogExcerpt" style="min-height:80px;" placeholder="Schrijf hier een korte introductie van 1-2 zinnen..."></textarea>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">✍️ Blog inhoud</div>
+        <div class="editor-toolbar">
+          <button class="toolbar-btn" onclick="insertFormat('**', '**')"><b>Vet</b></button>
+          <button class="toolbar-btn" onclick="insertFormat('*', '*')"><i>Cursief</i></button>
+          <button class="toolbar-btn" onclick="insertLine('## ')">Kop</button>
+          <button class="toolbar-btn" onclick="insertLine('### ')">Subkop</button>
+          <button class="toolbar-btn" onclick="insertLine('- ')">Lijst</button>
+          <button class="toolbar-btn" onclick="insertLine('')">Alinea</button>
+        </div>
+        <textarea class="body-editor" id="blogBody" placeholder="Schrijf hier de volledige tekst van je blog...
+
+Gebruik lege regels tussen alinea's voor overzicht.
+
+Tips:
+- Schrijf vanuit je hart
+- Wees persoonlijk en authentiek
+- Gebruik concrete voorbeelden
+- Eindig met een call to action of reflectievraag"></textarea>
+        <p style="font-size:12px;color:var(--muted);margin-top:6px;">Lege regels worden alinea's. ** tekst ** = <strong>vet</strong>. * tekst * = <em>cursief</em>.</p>
+      </div>
+
+      <div style="display:flex;gap:10px;flex-wrap:wrap;">
+        <button class="btn btn-primary" onclick="saveBlog()">💾 Blog opslaan</button>
+        <button class="btn btn-secondary" onclick="clearBlogForm()">✕ Leegmaken</button>
+        <button class="btn btn-danger" id="deleteBlogBtn" onclick="deleteBlog()" style="display:none;">🗑️ Verwijderen</button>
+      </div>
+    </div>
+
+    <!-- ── AFBEELDINGEN ── -->
+    <div class="panel" id="panel-images">
+      <div class="info-box">
+        <span>ℹ️</span>
+        <span>Upload hier afbeeldingen voor je website. Na het uploaden wordt de URL automatisch ingevuld in de instellingen. Aanbevolen formaten: JPG of PNG, maximaal 5MB.</span>
+      </div>
+
+      <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:20px;">
+
+        <div class="card">
+          <div class="card-title">🪷 Logo</div>
+          <div class="upload-zone" id="zone-logo" onclick="triggerUpload('logo')">
+            <div class="icon">🖼️</div>
+            <p>Klik om logo te uploaden</p>
+            <p style="font-size:11px;color:#aaa;margin-top:4px;">SVG, PNG (transparante achtergrond)</p>
+            <img id="preview-logo" class="upload-preview" />
+          </div>
+          <input type="file" id="file-logo" style="display:none" accept="image/*" onchange="uploadImage(this,'logo')" />
+        </div>
+
+        <div class="card">
+          <div class="card-title">🌟 Hero afbeelding</div>
+          <div class="upload-zone" id="zone-hero" onclick="triggerUpload('hero')">
+            <div class="icon">🖼️</div>
+            <p>Klik om hero foto te uploaden</p>
+            <p style="font-size:11px;color:#aaa;margin-top:4px;">Portretfoto, min. 480×600px</p>
+            <img id="preview-hero" class="upload-preview" />
+          </div>
+          <input type="file" id="file-hero" style="display:none" accept="image/*" onchange="uploadImage(this,'hero')" />
+        </div>
+
+        <div class="card">
+          <div class="card-title">👤 Over ons foto</div>
+          <div class="upload-zone" id="zone-about" onclick="triggerUpload('about')">
+            <div class="icon">🖼️</div>
+            <p>Klik om foto te uploaden</p>
+            <p style="font-size:11px;color:#aaa;margin-top:4px;">Portretfoto voor de Over Ons pagina</p>
+            <img id="preview-about" class="upload-preview" />
+          </div>
+          <input type="file" id="file-about" style="display:none" accept="image/*" onchange="uploadImage(this,'about')" />
+        </div>
+
+      </div>
+
+      <div class="card" style="margin-top:0;">
+        <div class="card-title">📁 Geüploade bestanden</div>
+        <div id="uploadedList" style="color:var(--muted);font-size:13px;">Laden...</div>
+      </div>
+    </div>
+
+    <!-- ── INSTELLINGEN ── -->
+    <div class="panel" id="panel-settings">
+      <div class="card">
+        <div class="card-title">📞 Contactgegevens</div>
+        <div class="form-row">
+          <div class="field">
+            <label>E-mailadres</label>
+            <input type="email" id="cfg-email" />
+          </div>
+          <div class="field">
+            <label>Telefoon / WhatsApp</label>
+            <input type="tel" id="cfg-phone" />
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="field">
+            <label>Instagram gebruikersnaam</label>
+            <input type="text" id="cfg-instagram" placeholder="bijv. stille_kracht_coaching" />
+          </div>
+          <div class="field">
+            <label>WhatsApp nummer (zonder + of 0, bijv. 31630030600)</label>
+            <input type="text" id="cfg-whatsapp" />
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">🏠 Homepage teksten</div>
+        <div class="form-row full">
+          <div class="field">
+            <label>Hero headline (grote koptekst)</label>
+            <input type="text" id="cfg-headline" />
+          </div>
+        </div>
+        <div class="form-row full">
+          <div class="field">
+            <label>Hero subheadline</label>
+            <textarea id="cfg-subheadline" style="min-height:80px;"></textarea>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">🌟 Drie USP's (Unique Selling Points)</div>
+        <div id="usps-editor"></div>
+      </div>
+
+      <div style="display:flex;gap:10px;">
+        <button class="btn btn-primary" onclick="saveSettings()">💾 Instellingen opslaan</button>
+      </div>
+    </div>
+
+  </div><!-- /content -->
+</div><!-- /main -->
+
+<!-- TOAST -->
+<div class="toast-wrap" id="toastWrap"></div>
+
+
+<script>
+// ═══════════════════════════════
+// STATE
+// ═══════════════════════════════
+let blogs = [];
+let settings = {};
+
+// ═══════════════════════════════
+// INIT
+// ═══════════════════════════════
+document.addEventListener('DOMContentLoaded', async () => {
+  // Set today's date as default
+  document.getElementById('blogDate').value = new Date().toISOString().slice(0,10);
+  await loadAll();
+});
+
+async function loadAll() {
+  await Promise.all([loadBlogs(), loadSettings()]);
+  renderDashboard();
+  renderBlogList();
+  renderSettings();
+  loadUploadedFiles();
+}
+
+// ═══════════════════════════════
+// DATA LOADING
+// ═══════════════════════════════
+async function loadBlogs() {
+  try {
+    const r = await fetch('/data/blogs.json?t=' + Date.now());
+    blogs = await r.json();
+  } catch(e) { blogs = []; }
+}
+
+async function loadSettings() {
+  try {
+    const r = await fetch('/data/settings.json?t=' + Date.now());
+    settings = await r.json();
+  } catch(e) { settings = {}; }
+}
+
+// ═══════════════════════════════
+// SAVE TO SERVER
+// ═══════════════════════════════
+async function saveJSON(file, content) {
+  const r = await fetch('/api/save', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ file, content })
+  });
+  return r.json();
+}
+
+// ═══════════════════════════════
+// PANEL NAVIGATION
+// ═══════════════════════════════
+const panelTitles = {
+  dashboard: 'Dashboard',
+  blogs: 'Blogs beheren',
+  'new-blog': 'Blog schrijven',
+  images: 'Afbeeldingen',
+  settings: 'Instellingen'
+};
+
+function showPanel(id) {
+  document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('active'));
+
+  const panel = document.getElementById('panel-' + id);
+  const nav = document.getElementById('nl-' + id);
+  if (panel) panel.classList.add('active');
+  if (nav) nav.classList.add('active');
+
+  document.getElementById('topbarTitle').textContent = panelTitles[id] || id;
+}
+
+// ═══════════════════════════════
+// DASHBOARD
+// ═══════════════════════════════
+function renderDashboard() {
+  const published = blogs.filter(b => b.published).length;
+  const drafts = blogs.filter(b => !b.published).length;
+  document.getElementById('stat-blogs').textContent = published;
+  document.getElementById('stat-drafts').textContent = drafts;
+}
+
+// ═══════════════════════════════
+// BLOG LIST
+// ═══════════════════════════════
+function renderBlogList() {
+  const list = document.getElementById('blogList');
+  if (!blogs.length) {
+    list.innerHTML = '<div style="text-align:center;padding:40px;color:var(--muted);">Nog geen blogs. <button class="btn btn-primary btn-sm" onclick="showPanel(\'new-blog\')">Schrijf je eerste blog</button></div>';
+    return;
+  }
+
+  list.innerHTML = blogs.map(b => `
+    <div class="blog-item">
+      <div class="blog-item-emoji">${b.emoji || '📝'}</div>
+      <div class="blog-item-info">
+        <div class="blog-item-title">${escHtml(b.title)}</div>
+        <div class="blog-item-meta">
+          <span class="badge ${b.published ? 'badge-green' : 'badge-yellow'}">${b.published ? '✅ Gepubliceerd' : '📄 Concept'}</span>
+          <span>${b.category || ''}</span>
+          <span>${formatDate(b.date)}</span>
+        </div>
+      </div>
+      <div class="blog-item-actions">
+        <button class="btn btn-secondary btn-sm" onclick="editBlog('${b.id}')">✏️ Bewerken</button>
+        <button class="btn btn-danger btn-sm" onclick="confirmDelete('${b.id}')">🗑️</button>
+      </div>
+    </div>
+  `).join('');
+}
+
+// ═══════════════════════════════
+// BLOG FORM
+// ═══════════════════════════════
+function clearBlogForm() {
+  document.getElementById('editBlogId').value = '';
+  document.getElementById('blogTitle').value = '';
+  document.getElementById('blogCategory').value = 'Zelfliefde';
+  document.getElementById('blogDate').value = new Date().toISOString().slice(0,10);
+  document.getElementById('blogEmoji').value = '';
+  document.getElementById('blogPublished').value = 'true';
+  document.getElementById('blogExcerpt').value = '';
+  document.getElementById('blogBody').value = '';
+  document.getElementById('deleteBlogBtn').style.display = 'none';
+  showPanel('new-blog');
+}
+
+function editBlog(id) {
+  const b = blogs.find(x => x.id === id);
+  if (!b) return;
+
+  document.getElementById('editBlogId').value = b.id;
+  document.getElementById('blogTitle').value = b.title || '';
+  document.getElementById('blogCategory').value = b.category || 'Zelfliefde';
+  document.getElementById('blogDate').value = b.date || '';
+  document.getElementById('blogEmoji').value = b.emoji || '';
+  document.getElementById('blogPublished').value = b.published ? 'true' : 'false';
+  document.getElementById('blogExcerpt').value = b.excerpt || '';
+  document.getElementById('blogBody').value = b.body || '';
+  document.getElementById('deleteBlogBtn').style.display = 'inline-flex';
+
+  showPanel('new-blog');
+  window.scrollTo(0, 0);
+}
+
+async function saveBlog() {
+  const title = document.getElementById('blogTitle').value.trim();
+  if (!title) { toast('Vul een titel in', 'error'); return; }
+
+  const excerpt = document.getElementById('blogExcerpt').value.trim();
+  if (!excerpt) { toast('Vul een korte samenvatting in', 'error'); return; }
+
+  const editId = document.getElementById('editBlogId').value;
+  const isEdit = !!editId;
+
+  const blog = {
+    id: editId || Date.now().toString(),
+    title,
+    category: document.getElementById('blogCategory').value,
+    date: document.getElementById('blogDate').value || new Date().toISOString().slice(0,10),
+    emoji: document.getElementById('blogEmoji').value || '📝',
+    published: document.getElementById('blogPublished').value === 'true',
+    excerpt,
+    body: document.getElementById('blogBody').value.trim()
+  };
+
+  if (isEdit) {
+    blogs = blogs.map(b => b.id === editId ? blog : b);
+  } else {
+    blogs.unshift(blog);
+  }
+
+  const result = await saveJSON('data/blogs.json', blogs);
+  if (result.ok) {
+    toast(isEdit ? 'Blog bijgewerkt!' : 'Blog opgeslagen!', 'success');
+    renderBlogList();
+    renderDashboard();
+    showPanel('blogs');
+  } else {
+    toast('Fout bij opslaan: ' + result.error, 'error');
+  }
+}
+
+function confirmDelete(id) {
+  const b = blogs.find(x => x.id === id);
+  if (!b) return;
+  if (confirm(`Weet je zeker dat je "${b.title}" wilt verwijderen?`)) {
+    deleteBlogById(id);
+  }
+}
+
+async function deleteBlog() {
+  const id = document.getElementById('editBlogId').value;
+  if (!id) return;
+  const b = blogs.find(x => x.id === id);
+  if (!b) return;
+  if (!confirm(`Weet je zeker dat je "${b.title}" wilt verwijderen?`)) return;
+  deleteBlogById(id);
+}
+
+async function deleteBlogById(id) {
+  blogs = blogs.filter(b => b.id !== id);
+  const result = await saveJSON('data/blogs.json', blogs);
+  if (result.ok) {
+    toast('Blog verwijderd', 'success');
+    renderBlogList();
+    renderDashboard();
+    showPanel('blogs');
+  } else {
+    toast('Fout bij verwijderen', 'error');
+  }
+}
+
+// ═══════════════════════════════
+// EDITOR HELPERS
+// ═══════════════════════════════
+function insertFormat(before, after) {
+  const ta = document.getElementById('blogBody');
+  const start = ta.selectionStart, end = ta.selectionEnd;
+  const selected = ta.value.slice(start, end);
+  const replacement = before + (selected || 'tekst') + after;
+  ta.value = ta.value.slice(0, start) + replacement + ta.value.slice(end);
+  ta.focus();
+  ta.selectionStart = start + before.length;
+  ta.selectionEnd = start + before.length + (selected || 'tekst').length;
+}
+
+function insertLine(prefix) {
+  const ta = document.getElementById('blogBody');
+  const pos = ta.selectionStart;
+  const before = ta.value.slice(0, pos);
+  const after = ta.value.slice(pos);
+  const nl = before.endsWith('\n') || before === '' ? '' : '\n';
+  ta.value = before + nl + prefix + after;
+  ta.focus();
+  const newPos = before.length + nl.length + prefix.length;
+  ta.selectionStart = ta.selectionEnd = newPos;
+}
+
+// ═══════════════════════════════
+// IMAGE UPLOAD
+// ═══════════════════════════════
+function triggerUpload(type) {
+  document.getElementById('file-' + type).click();
+}
+
+async function uploadImage(input, type) {
+  const file = input.files[0];
+  if (!file) return;
+  if (file.size > 5 * 1024 * 1024) { toast('Bestand te groot (max 5MB)', 'error'); return; }
+
+  toast('Uploaden...', 'success');
+
+  const r = await fetch('/api/upload', {
+    method: 'POST',
+    headers: { 'X-Filename': encodeURIComponent(type + '_' + file.name) },
+    body: file
+  });
+
+  const result = await r.json();
+  if (result.ok) {
+    const preview = document.getElementById('preview-' + type);
+    preview.src = result.url;
+    preview.style.display = 'block';
+
+    // Save URL to settings
+    if (!settings.images) settings.images = {};
+    settings.images[type] = result.url;
+    await saveJSON('data/settings.json', settings);
+
+    toast('Afbeelding geüpload!', 'success');
+    loadUploadedFiles();
+    updateStatImages();
+  } else {
+    toast('Upload mislukt: ' + result.error, 'error');
+  }
+}
+
+async function loadUploadedFiles() {
+  const el = document.getElementById('uploadedList');
+  // Try to fetch the uploads folder listing
+  try {
+    const r = await fetch('/api/uploads-list?t=' + Date.now());
+    if (!r.ok) throw new Error();
+    const files = await r.json();
+    if (!files.length) { el.textContent = 'Nog geen afbeeldingen geüpload.'; return; }
+    el.innerHTML = files.map(f => `
+      <div style="display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--border);">
+        <img src="/uploads/${escHtml(f)}" style="width:48px;height:48px;object-fit:cover;border-radius:4px;" />
+        <span style="flex:1;font-family:monospace;font-size:12px;">/uploads/${escHtml(f)}</span>
+        <button class="btn btn-secondary btn-sm" onclick="navigator.clipboard.writeText('/uploads/${escHtml(f)}').then(()=>toast('Gekopieerd!','success'))">Kopieer URL</button>
+      </div>
+    `).join('');
+    document.getElementById('stat-images').textContent = files.length;
+  } catch(e) {
+    el.textContent = 'Afbeeldingenlijst niet beschikbaar.';
+  }
+}
+
+function updateStatImages() {
+  const current = parseInt(document.getElementById('stat-images').textContent) || 0;
+  document.getElementById('stat-images').textContent = current + 1;
+}
+
+// ═══════════════════════════════
+// SETTINGS
+// ═══════════════════════════════
+function renderSettings() {
+  const c = settings.contact || {};
+  const h = settings.hero || {};
+  document.getElementById('cfg-email').value = c.email || '';
+  document.getElementById('cfg-phone').value = c.phone || '';
+  document.getElementById('cfg-instagram').value = c.instagram || '';
+  document.getElementById('cfg-whatsapp').value = c.whatsapp || '';
+  document.getElementById('cfg-headline').value = [h.headline_line1, h.headline_line2, h.headline_em].filter(Boolean).join(' ');
+  document.getElementById('cfg-subheadline').value = h.subheadline || '';
+
+  const uspsEditor = document.getElementById('usps-editor');
+  const usps = settings.usps || [{},{},{}];
+  uspsEditor.innerHTML = usps.map((u, i) => `
+    <div style="margin-bottom:20px;padding-bottom:20px;border-bottom:1px solid var(--border);">
+      <div style="font-size:12px;font-weight:600;color:var(--muted);margin-bottom:10px;text-transform:uppercase;letter-spacing:0.06em;">USP ${i+1}</div>
+      <div class="form-row three">
+        <div class="field">
+          <label>Emoji</label>
+          <input type="text" id="usp-icon-${i}" value="${escHtml(u.icon||'')}" style="font-size:20px;text-align:center;" maxlength="4" />
+        </div>
+        <div class="field" style="grid-column:span 2;">
+          <label>Titel</label>
+          <input type="text" id="usp-title-${i}" value="${escHtml(u.title||'')}" />
+        </div>
+      </div>
+      <div class="field">
+        <label>Tekst</label>
+        <textarea id="usp-text-${i}" style="min-height:70px;">${escHtml(u.text||'')}</textarea>
+      </div>
+    </div>
+  `).join('');
+
+  // Load image previews if available
+  const imgs = settings.images || {};
+  ['logo','hero','about'].forEach(type => {
+    if (imgs[type]) {
+      const preview = document.getElementById('preview-' + type);
+      if (preview) { preview.src = imgs[type]; preview.style.display = 'block'; }
+    }
+  });
+}
+
+async function saveSettings() {
+  settings.contact = {
+    email: document.getElementById('cfg-email').value.trim(),
+    phone: document.getElementById('cfg-phone').value.trim(),
+    instagram: document.getElementById('cfg-instagram').value.trim(),
+    whatsapp: document.getElementById('cfg-whatsapp').value.trim()
+  };
+
+  settings.hero = settings.hero || {};
+  const hl = document.getElementById('cfg-headline').value.trim();
+  settings.hero.headline_line1 = hl;
+  settings.hero.subheadline = document.getElementById('cfg-subheadline').value.trim();
+
+  const usps = [];
+  for (let i = 0; i < 3; i++) {
+    usps.push({
+      icon: document.getElementById('usp-icon-' + i)?.value || '',
+      title: document.getElementById('usp-title-' + i)?.value || '',
+      text: document.getElementById('usp-text-' + i)?.value || ''
+    });
+  }
+  settings.usps = usps;
+
+  const result = await saveJSON('data/settings.json', settings);
+  if (result.ok) {
+    toast('Instellingen opgeslagen!', 'success');
+  } else {
+    toast('Fout bij opslaan: ' + result.error, 'error');
+  }
+}
+
+// ═══════════════════════════════
+// HELPERS
+// ═══════════════════════════════
+function escHtml(str) {
+  return String(str || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+
+function formatDate(str) {
+  if (!str) return '';
+  try {
+    return new Date(str).toLocaleDateString('nl-NL', { day: 'numeric', month: 'long', year: 'numeric' });
+  } catch(e) { return str; }
+}
+
+function toast(msg, type = 'success') {
+  const wrap = document.getElementById('toastWrap');
+  const el = document.createElement('div');
+  el.className = 'toast ' + type;
+  el.innerHTML = (type === 'success' ? '✅' : '❌') + ' ' + msg;
+  wrap.appendChild(el);
+  setTimeout(() => el.remove(), 3500);
+}
+</script>
+
+</body>
+</html>

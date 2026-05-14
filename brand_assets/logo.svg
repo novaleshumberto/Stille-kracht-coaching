@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 68" width="280" height="68" role="img" aria-label="Stille Kracht Coaching logo">
+  <defs>
+    <style>
+      @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500&amp;family=Inter:wght@400&amp;display=swap');
+      .sk-heading { font-family: 'Playfair Display', Georgia, serif; font-size: 26px; font-weight: 500; fill: #3A2E2A; }
+      .sk-sub    { font-family: 'Inter', Arial, sans-serif; font-size: 10px; font-weight: 400; fill: #D4907A; letter-spacing: 0.22em; }
+    </style>
+  </defs>
+
+  <!-- Lotus symbol: three petals representing inner strength -->
+  <!-- Center petal -->
+  <path d="M 30,61 C 25,44 23,26 30,9 C 37,26 35,44 30,61 Z"
+        fill="#D4907A" opacity="1"/>
+  <!-- Left petal -->
+  <path d="M 30,61 C 16,54 7,38 14,24 C 22,32 25,48 30,61 Z"
+        fill="#D4907A" opacity="0.65"/>
+  <!-- Right petal -->
+  <path d="M 30,61 C 44,54 53,38 46,24 C 38,32 35,48 30,61 Z"
+        fill="#D4907A" opacity="0.65"/>
+  <!-- Subtle stem line -->
+  <line x1="30" y1="61" x2="30" y2="66" stroke="#D4907A" stroke-width="1.5" stroke-linecap="round" opacity="0.5"/>
+
+  <!-- Wordmark -->
+  <text class="sk-heading" x="66" y="40">Stille Kracht</text>
+  <text class="sk-sub"    x="67" y="57">COACHING</text>
+</svg>
